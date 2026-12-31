@@ -66,6 +66,7 @@ class AudioService {
   Future<VoiceKind> speak(String text) async {
     if (!enabled) return VoiceKind.none;
     try {
+      if (!await tts.isLanguageAvailable('vi-VN')) return VoiceKind.none;
       await tts.speak(text);
       return VoiceKind.computerVoice;
     } catch (_) {

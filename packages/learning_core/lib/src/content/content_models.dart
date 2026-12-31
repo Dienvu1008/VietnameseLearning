@@ -92,6 +92,7 @@ class AssetRef {
     this.mime,
     this.license,
     this.durationMs,
+    this.audio,
   });
 
   factory AssetRef.fromJson(JsonNode n) {
@@ -105,6 +106,9 @@ class AssetRef {
       sha256: n.string('sha256'),
       mime: n.optString('mime'),
       durationMs: n.optInt('durationMs'),
+      audio: n.optChild('audio') == null
+          ? null
+          : AudioMeta.fromJson(n.child('audio')),
       license: n.optChild('license') == null
           ? null
           : LicenseInfo.fromJson(n.child('license')),
@@ -120,6 +124,9 @@ class AssetRef {
 
   /// Per-asset license; falls back to the pack license when absent.
   final LicenseInfo? license;
+
+  /// Production metadata for audio assets (speaker, accent, status, what it says).
+  final AudioMeta? audio;
 }
 
 enum ItemKind { letter, syllable, word, phrase }
@@ -688,4 +695,100 @@ class PackAlignment {
   final String curriculumId;
   final String curriculumVersion;
   final ReviewInfo review;
+}
+
+/// What an audio asset contains.
+enum AudioContentType {
+  letter,
+  sound,
+  syllable,
+  word,
+  phrase,
+  sentence,
+  passage,
+  sequence,
+  feedback
+}
+
+/// How far an audio asset has come in production. The last step needs a person
+/// who speaks Vietnamese; automatic checks can never set it.
+enum AudioProduction {
+  planned('planned'),
+  recorded('recorded'),
+  edited('edited'),
+  technicalQcPassed('technical_qc_passed'),
+  linguisticallyReviewed('linguistically_reviewed');
+
+  const AudioProduction(this.id);
+  final String id;
+
+  static AudioProduction? fromId(String id) {
+    for (final p in values) {
+      if (p.id == id) return p;
+    }
+    return null;
+  }
+}
+
+/// Production metadata for one audio asset. Optional, so older packs still load.
+class AudioMeta {
+  const AudioMeta({
+    required this.language,
+    required this.contentType,
+    required this.production,
+    this.speakerId,
+    this.accent = 'unspecified',
+    this.quality = 'unknown',
+    this.sampleRate,
+    this.channels,
+    this.encoding,
+    this.synthetic = false,
+    this.contentRefs = const [],
+  });
+
+  factory AudioMeta.fromJson(JsonNode n) {
+    final typeName = n.string('contentType');
+    final type =
+        AudioContentType.values.where((t) => t.name == typeName).firstOrNull;
+    if (type == null)
+      n.child('contentType').fail('unknown audio content type "$typeName"');
+    final prodName = n.optString('production') ?? 'planned';
+    final prod = AudioProduction.fromId(prodName);
+    if (prod == null)
+      n.child('production').fail('unknown production status "$prodName"');
+    return AudioMeta(
+      language: n.string('language'),
+      contentType: type,
+      production: prod,
+      speakerId: n.optString('speakerId'),
+      accent: n.optString('accent') ?? 'unspecified',
+      quality: n.optString('quality') ?? 'unknown',
+      sampleRate: n.optInt('sampleRate'),
+      channels: n.optInt('channels'),
+      encoding: n.optString('encoding'),
+      synthetic: n.optBool('synthetic') ?? false,
+      contentRefs: n.strings('contentRefs'),
+    );
+  }
+
+  final String language;
+  final AudioContentType contentType;
+  final AudioProduction production;
+  final String? speakerId;
+
+  /// `northern`, `central`, `southern` or `unspecified`. Which one a pack should
+  /// use is an educational decision (see EDUCATIONAL_REVIEW_GUIDE.md).
+  final String accent;
+
+  /// `studio`, `home`, `synthetic` or `unknown`.
+  final String quality;
+  final int? sampleRate;
+  final int? channels;
+  final String? encoding;
+
+  /// True for generated sound (tones). Never true for speech presented as human.
+  final bool synthetic;
+
+  /// Item ids, or `readingId/sentenceId`, that this recording says.
+  final List<String> contentRefs;
 }
