@@ -12,6 +12,12 @@ Phases run in order. A phase is done when its tests pass, its documentation is u
 | 05 Adaptive learning | Skill tracking, attempt history, mastery policy, weak skills, review recommendations, parent summary | Completed ≠ mastered; recommendations shown; state survives restart | Done |
 | 06 Quality and release | End-to-end tests, builds, accessibility and performance review, offline check, license and privacy review, release docs | Tests pass; Windows and Android builds succeed; limitations documented | Done except the manual device checks in RELEASE_READINESS.md |
 
+| 07 Stabilization | CI restructuring, dependency upgrades, quality fixes, optional parent PIN | CI green with a single gate job; Dependabot PRs resolved | Done, merged (PR #11) |
+| 08 Educational foundation | Curriculum model, alignment and review states, coverage report, phonics review points, authoring docs | Validator enforces review rules; docs written | Done, merged (PR #12). Official texts not retrieved; no educator review |
+| 09 Audio infrastructure | Audio metadata, technical audio QA, honest computer-voice fallback, recording spec | Tests on synthetic WAVs; spec written | Done, merged (PR #13). No human recordings |
+| 10 Verification and privacy | Android emulator run, Windows smoke script, canvas regression tests, usability plan, privacy documents | Documented results with limits | Done in software. No physical device, no children |
+| 11 Release engineering | Signing config, R8, version check, release workflow, MSIX evaluation | Builds succeed; nothing published | Done as preparation. Workflow never run; no keys |
+
 ## Priorities inside the MVP
 
 1. Correct, tested syllable and sequence engine.

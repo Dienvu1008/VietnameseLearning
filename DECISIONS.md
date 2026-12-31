@@ -17,3 +17,4 @@ Architecture decision records live in [docs/adr](docs/adr). Each record states c
 | [0011](docs/adr/0011-alignment-and-review-status.md) | Alignment and review status are separate from official | Accepted |
 | [0012](docs/adr/0012-orthographic-policy-and-suitability.md) | Orthographic policy and teaching-suitability flags | Accepted, awaiting educator |
 | [0013](docs/adr/0013-parent-pin.md) | Optional local parent PIN | Accepted |
+| [0014](docs/adr/0014-release-signing-and-workflow.md) | Release signing, shrinking and workflow | Accepted |

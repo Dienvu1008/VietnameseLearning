@@ -6,16 +6,16 @@ Environment: Windows 11, Flutter 3.47.2, Dart 3.13.2. Results are from runs on t
 
 | Suite | Command | Tests | Result |
 |---|---|---|---|
-| `phonics_engine` unit | `dart test` in `packages/phonics_engine` | 77 | pass |
-| `learning_core` unit and content | `dart test` in `packages/learning_core` | 96 | pass |
-| App widget, storage and guard tests | `flutter test` | 93 | pass |
+| `phonics_engine` unit | `dart test` in `packages/phonics_engine` | 81 | pass |
+| `learning_core` unit and content | `dart test` in `packages/learning_core` | 142 | pass |
+| App widget, storage and guard tests | `flutter test` | 119 | pass |
 | Windows integration | `flutter test integration_test/app_test.dart -d windows` | 2 | pass |
 | Windows performance guard | `flutter test integration_test/performance_test.dart -d windows` | 1 | pass (debug build) |
 | Content validation | `dart run learning_core:validate_content ../../content/packs/demo_original` | n/a | 0 errors, 2 warnings (no recordings yet) |
 | Static analysis | `dart analyze` (packages), `flutter analyze` (app) | n/a | no issues |
 | Formatting | `dart format --set-exit-if-changed` | n/a | clean |
 
-Total automated tests: 269 (266 run in the standard check, 3 integration).
+Total automated tests: 345 (342 run in the standard check, 3 integration). Counts were taken on 31 Dec 2026 after Phase 10.
 
 ## Coverage by area
 
@@ -40,17 +40,25 @@ Total automated tests: 269 (266 run in the standard check, 3 integration).
 | Sketch adapter | 6 | `test/handwriting/sketch_ink_surface_test.dart` |
 | Offline, privacy and license guards | 4 | `test/quality_guards_test.dart` |
 | Real engine, real assets, real SQLite file, restart | 2 | `integration_test/app_test.dart` |
+| Audio QA on synthetic WAVs (silence, clipping, duration, header, metadata) | 10 | `learning_core/test/audio_qa_test.dart` |
+| Computer-voice fallback with and without a Vietnamese voice | 3 | `test/audio_fallback_test.dart` |
+| Pointer lifecycle on both canvases | 12 | `test/handwriting/canvas_regression_test.dart` |
+| Curriculum model, validation, coverage | 27 | `learning_core/test/curriculum_test.dart` |
+| Parent PIN service and widgets, lifecycle, launcher | 19 | `learning_core/test`, `test/features` |
+
+The per-area counts above predate Phase 07 to 10 and do not add up to the suite totals. The suite totals in the first table are authoritative.
 
 ## Platform verification
 
 | Platform | Verification | Evidence |
 |---|---|---|
-| Windows | Release build succeeds; the executable starts, creates its database and shows the window; integration tests pass on the Windows debug build | `flutter build windows --release` (32 MB folder) |
-| Android | Release APK builds (58.8 MB). Merged release manifest requests only `RECORD_AUDIO`. **Never installed or run**: no device or emulator was available | `flutter build apk --release` |
+| Windows | Release build succeeds; the executable starts and stays responsive (`tools/smoke_windows.ps1`); integration tests pass on the Windows debug build | `flutter build windows --release` (32 MB folder) |
+| Android emulator (API 34, x86_64) | Debug integration tests pass (2 of 2). The minified release APK (59 MB, debug-signed) installs and starts. The performance test fails its raster threshold (55 ms average, limit 50 ms), which is not meaningful on an emulator | `flutter test integration_test -d emulator-5554` |
+| Android physical device | **Not run.** None available | n/a |
 
 ## Not verified (hardware or environment)
 
-- Any Android runtime behaviour: touch, layout on real phones, TalkBack, Android TTS voices, microphone, performance.
+- Android on real hardware: touch, layout on phones, TalkBack, TTS voices, microphone, performance.
 - Real microphone recording on Windows (recorder is faked in tests; the `record` plugin was built and linked but not exercised against a microphone).
 - Real audio playback of pack assets and device text to speech (faked in tests).
 - Physical stylus, pressure and palm rejection, for both the built-in canvas and the Sketch adapter. Only synthetic pointer events were used.

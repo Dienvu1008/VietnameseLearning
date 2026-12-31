@@ -18,8 +18,14 @@ final _secretPatterns = <String, RegExp>{
   'GitHub token': RegExp(r'gh[pousr]_[A-Za-z0-9]{36,}'),
   'Google API key': RegExp(r'AIza[0-9A-Za-z_\-]{35}'),
   'Slack token': RegExp(r'xox[baprs]-[0-9A-Za-z\-]{10,}'),
-  'keystore password assignment': RegExp(
-    r'(storePassword|keyPassword)\s*=\s*\S+',
+  // A password written into a file: a quoted literal, or a .properties line
+  // with a value. Reading it from a property or the environment is fine.
+  'keystore password literal': RegExp(
+    r'(storePassword|keyPassword)\s*=\s*["\x27][^"\x27$]+["\x27]',
+  ),
+  'keystore password in properties file': RegExp(
+    r'^\s*(storePassword|keyPassword)=\S+',
+    multiLine: true,
   ),
 };
 

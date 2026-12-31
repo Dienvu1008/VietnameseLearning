@@ -1,33 +1,31 @@
 # Project status
 
-Updated at the end of the autonomous run. Levels: **I** implemented, **U** unit tested, **W** widget tested, **G** integration tested, **P** platform verified (built and started), **H** hardware verified (real device).
+Version 0.1.0 (pubspec), with the 0.2.x work (Phases 07 to 11) on `main` or in open pull requests. Levels: **I** implemented, **U** unit tested, **W** widget tested, **G** integration tested, **P** platform verified (built and started), **H** hardware verified (real device).
 
-Nothing in this project is hardware verified.
+Nothing in this project is hardware verified. Nothing has been reviewed by an educator or a lawyer. Nothing has been published.
 
 | Area | Level | Notes |
 |---|---|---|
-| Documents, ADRs, risk register (Phase 00) | done | |
-| `phonics_engine` | I U | 77 tests, 189-word corpus. Rhyme inventory is permissive, not official (R-01) |
-| Content pack model, loader, validator, CLI, checksum tool | I U G | Validator rules each covered by a mutation test; pack also validated from Flutter assets in an integration test |
-| Demo content pack | I | Original, CC0, 3 lessons, both modes. No human audio (R-03) |
-| Timeline, controller, audio-marker sync | I U W | Marker sync tested with synthetic markers only |
-| Spelling animation UI | I W | Replay, pause, speed, step buttons, dots, keyboard, tap a syllable |
-| Exercises: choice, matching, ordering, missing letter, word completion, typing | I U W | |
-| Handwriting: built-in canvas | I U W | Trace check is geometric. Free writing is self-assessed |
-| Handwriting: Sketch adapter | I W | Opt-in. Simulated pointers only. See ADR-0006 |
-| Audio playback, computer-voice fallback | I W | Plugins built into Windows and Android; tests use fakes |
-| Recording, playback, deletion | I W | `record` plugin builds on both platforms; microphone not exercised |
-| Speech recogniser port | I W | No provider bundled. Fake provider tested |
-| Reading text comparison | I U W | Labelled as text comparison, not pronunciation |
-| Progress storage (Drift/SQLite) | I U G | Restart persistence verified on Windows |
-| Mastery model, weak skills, review planner | I U W | Thresholds are estimates (R-05) |
-| Review sessions and home banner | I U W | |
-| Parent area (progress, recordings, deletion, ink engine, licenses) | I W | Arithmetic gate |
-| Events for a future reward kit | I U | `lesson_completed`, `exercise_completed`, `skill_progressed`, `reading_activity_completed`. No consumer |
-| Accessibility | I W | Automated guidelines and font scale. No manual screen-reader pass |
-| Offline and privacy guards | I W | Tested by scanning source and manifest |
-| CI | I G | All jobs green on 41b4236, including Windows integration tests and both builds on GitHub runners |
-| Windows release build | P | 32 MB; starts and creates its database |
-| Android release build | P (build only) | 58.8 MB, debug-signed, never installed or run |
+| `phonics_engine` | I U | 81 tests, 189-word corpus. `pedagogy.dart` flags which words depend on teaching rules that need educator review. Rhyme inventory is permissive, not official (R-01) |
+| Content pack model, loader, validator, CLIs | I U G | Mutation tests per rule. Audio metadata and technical audio checks added in Phase 09 |
+| Curriculum model, outcomes, coverage report | I U | Phase 08. Project-authored outcomes, not the official text (R-14). `docs/COVERAGE_REPORT.md` is generated |
+| Review states | I U | `educator_review_required` for the demo pack. No state above `draft` or `educator_review_required` has been earned |
+| Demo content pack | I | Original, CC0, 4 lessons, 34 items, both modes. No human audio (R-03) |
+| Timeline, spelling animation, exercises, reading | I U W | As in the MVP |
+| Handwriting, built-in and Sketch | I U W | Phase 10 added 12 pointer-lifecycle regression tests across both. Simulated pointers only |
+| Audio playback, computer voice fallback | I W | A missing Vietnamese voice is now reported as "no sound yet" instead of a false "computer voice" label |
+| Audio QA (WAV analysis, metadata rules) | I U | Checks levels, clipping, silence, length, sample rate. Cannot judge speech content |
+| Recording, playback, deletion | I W | Recording is cancelled and deleted on pause. Microphone not exercised on hardware |
+| Progress storage (Drift) | I U G | Restart persistence verified on Windows and on an Android emulator |
+| Parent area, optional PIN | I U W | PBKDF2 hash with lockout (ADR-0013). Arithmetic gate remains. Neither is strong security |
+| Start-up | I W | Splash on first frame, bootstrap retry on failure |
+| CI | I G | One gate job `ci-ok`, path filters, platform builds on pull requests, nightly run. `main` branch protection is not enabled (owner) |
+| Windows release build and launch smoke | P | `tools/smoke_windows.ps1` passed once locally |
+| Android debug build and integration tests | P G | 2 integration tests passed on an Android 14 x86_64 emulator |
+| Android release build (R8, minified) | P | Built, installed and started on the emulator for 20 s with no fatal log entry. Debug-signed. Microphone, TTS and playback paths not exercised in it |
+| Android performance on the emulator | P | Raster average 55 ms against a 50 ms test threshold. An emulator is not representative. Needs a real device |
+| Release workflow | I | `release.yml` written, never run. Dry run first |
+| Privacy documents | I | Inventory, policy draft, store checklists. Not legal advice, not reviewed |
+| Child usability | planned | `CHILD_USABILITY_TEST_PLAN.md`. No test with children has happened |
 
-Tests: 269 (77 + 96 + 93 + 3 integration). Details in TEST_REPORT.md. Open risks in RISK_REGISTER.md. Release verdict in RELEASE_READINESS.md.
+Tests: 345 = 81 (`phonics_engine`) + 142 (`learning_core`) + 119 (app) + 3 integration. Details in TEST_REPORT.md. Open risks in RISK_REGISTER.md. Release verdict in RELEASE_READINESS.md.
