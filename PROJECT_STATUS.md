@@ -24,7 +24,7 @@ Nothing in this project is hardware verified. Nothing has been reviewed by an ed
 | Android debug build and integration tests | P G | 2 integration tests passed on an Android 14 x86_64 emulator |
 | Android release build (R8, minified) | P | Built, installed and started on the emulator for 20 s with no fatal log entry. Debug-signed. Microphone, TTS and playback paths not exercised in it |
 | Android performance on the emulator | P | Raster average 55 ms against a 50 ms test threshold. An emulator is not representative. Needs a real device |
-| Release workflow | I | `release.yml` written, never run. Dry run first |
+| Release workflow | I G | One manual dry run succeeded on 8f5f6e1 (run 52918233243). Secrets path and draft release never executed |
 | Privacy documents | I | Inventory, policy draft, store checklists. Not legal advice, not reviewed |
 | Child usability | planned | `CHILD_USABILITY_TEST_PLAN.md`. No test with children has happened |
 

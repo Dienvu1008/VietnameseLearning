@@ -20,7 +20,7 @@ Likelihood and impact: L/M/H. Status: open, mitigated, accepted.
 | R-14 | **Official curriculum texts not read.** Outcome wording is the project's own. Numeric requirements (reading speed, dictation length) are not encoded | H | H | Sources recorded with retrieval state. Nothing is marked `research_verified`. Owner or educator reads the texts (docs/CURRICULUM_FRAMEWORK.md) | Open, owner action |
 | R-15 | **Regional accent not decided** for recordings | M | M | Metadata records accent. Owner and educator choose a default (docs/AUDIO_RECORDING_SPEC.md) | Open, owner decision |
 | R-16 | **No upload signing key.** Release builds are debug-signed | H | H | Config reads an untracked `key.properties`; CI release job fails without secrets | Open, owner action |
-| R-17 | **Release workflow never run** | M | M | Dry-run mode; draft release only; run a dry run before the first tag | Open |
+| R-17 | **Release workflow partly exercised.** A dry run passed; the signing-secrets path and the draft-release job have never run | M | M | Dry-run mode; draft release only; repeat a dry run before the first tag | Open |
 | R-18 | **Platform text-to-speech may use the network.** Not verified per platform | M | M | Policy draft marks it for confirmation (docs/PRIVACY_DATA_INVENTORY.md P-2) | Open |
 | R-19 | **Android performance unmeasured on a real device.** The emulator exceeded the raster threshold | M | M | Measure on a mid-range phone before release | Open |
 | R-20 | **`main` has no branch protection** | M | M | `ci-ok` is the only gate to require. Owner enables it in repository settings | Open, owner action |
