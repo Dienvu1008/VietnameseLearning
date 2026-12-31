@@ -29,6 +29,7 @@ void main() {
     tester,
   ) async {
     final dir = await Directory.systemTemp.createTemp('vl_perf');
+    final boot = Stopwatch()..start();
     final pack = await ContentPack.load(AssetContentSource(demoPackAssetRoot));
     final state = await buildAppState(
       db: AppDatabase(NativeDatabase(File('${dir.path}/app.sqlite'))),
@@ -39,6 +40,12 @@ void main() {
       recorder: FakeRecorder(),
       recordingFiles: DiskRecordingFiles(() async => dir.path),
     );
+    boot.stop();
+    // ignore: avoid_print
+    print(
+      'PERF bootstrap (pack load + database open + state load): ${boot.elapsedMilliseconds} ms',
+    );
+    expect(boot.elapsedMilliseconds, lessThan(3000));
     await state.chooseMode(LearningMode.grade1);
     await tester.pumpWidget(VietnameseLearningApp(state: state));
     await tester.pumpAndSettle();

@@ -29,7 +29,7 @@ class ReadingView extends StatefulWidget {
   State<ReadingView> createState() => _ReadingViewState();
 }
 
-class _ReadingViewState extends State<ReadingView> {
+class _ReadingViewState extends State<ReadingView> with WidgetsBindingObserver {
   _RecState _state = _RecState.idle;
   String? _error;
   RecordingMeta? _recording;
@@ -41,6 +41,32 @@ class _ReadingViewState extends State<ReadingView> {
   bool _finishing = false;
 
   AppServices? _services;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  /// A recording must never continue while the app is in the background or
+  /// interrupted (a call, switching apps): stop it, discard the partial file
+  /// and tell the child to try again.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) return;
+    final services = _services;
+    if (services == null) return;
+    services.audio.stop();
+    if (_state == _RecState.recording) {
+      services.recorder.cancel();
+      if (mounted) {
+        setState(() {
+          _state = _RecState.idle;
+          _error = S.recordingInterrupted;
+        });
+      }
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -57,6 +83,7 @@ class _ReadingViewState extends State<ReadingView> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sub?.cancel();
     final services = _services;
     if (services != null) {

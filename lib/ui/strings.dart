@@ -23,6 +23,7 @@ abstract final class S {
   static const changeMode = 'Đổi chế độ';
   static const parents = 'Phụ huynh';
   static const noLessons = 'Chưa có bài học cho chế độ này.';
+  static const retry = 'Thử lại';
   static const loadError = 'Không mở được nội dung. Hãy thử mở lại ứng dụng.';
 
   // Lesson
@@ -108,6 +109,8 @@ abstract final class S {
   static const micUnsupported =
       'Máy này chưa hỗ trợ ghi âm. Con vẫn có thể đọc to nhé.';
   static const readingHowTo = 'Nghe mẫu, đọc to, rồi nghe lại bài mình đọc.';
+  static const recordingInterrupted =
+      'Ghi âm bị dừng vì ứng dụng bị gián đoạn. Con thử lại nhé.';
   static const recordingFailed = 'Không lưu được bài đọc.';
 
   // Parent area
@@ -141,6 +144,28 @@ abstract final class S {
   static const writingNote =
       'Bút Sketch chưa được thử trên bút cảm ứng hoặc màn hình cảm ứng thật.';
   static const licenses = 'Giấy phép phần mềm';
+  static const pinTitle = 'Nhập mã PIN';
+  static const pinSection = 'Mã PIN phụ huynh';
+  static const pinNone =
+      'Chưa đặt mã PIN. Hiện đang dùng phép tính để vào khu vực này.';
+  static const pinIsSet = 'Đã đặt mã PIN.';
+  static const pinSetAction = 'Đặt mã PIN';
+  static const pinChange = 'Đổi mã PIN';
+  static const pinRemove = 'Tắt mã PIN';
+  static const pinNew = 'Mã PIN mới (4 đến 8 chữ số)';
+  static const pinRepeat = 'Nhập lại mã PIN';
+  static const pinMismatch = 'Hai mã chưa giống nhau.';
+  static const pinInvalid = 'Mã PIN gồm 4 đến 8 chữ số.';
+  static const pinSave = 'Lưu';
+  static const pinForgot = 'Quên mã PIN';
+  static const pinForgotWarning =
+      'Nếu quên mã PIN, cách duy nhất là xóa toàn bộ tiến độ và bản ghi âm của bé rồi bắt đầu lại. Không thể khôi phục.';
+  static const pinNote =
+      'Mã PIN chỉ ngăn trẻ nhỏ vào khu vực này trên máy dùng chung. Nó không bảo vệ nếu người khác mở được các tệp của ứng dụng.';
+  static String pinWrong(int left) =>
+      'Mã PIN chưa đúng. Còn $left lần thử trước khi bị khóa tạm.';
+  static String pinLocked(int seconds) =>
+      'Đã thử sai nhiều lần. Hãy chờ $seconds giây.';
   static const privacyTitle = 'Quyền riêng tư';
   static const privacyBody =
       'Mọi dữ liệu học và bản ghi âm chỉ nằm trên máy này. Ứng dụng không cần mạng và không gửi giọng nói đi đâu.';

@@ -37,7 +37,7 @@ class SequencePlayer extends StatefulWidget {
 }
 
 class _SequencePlayerState extends State<SequencePlayer>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final TimelineController _c;
   late final Ticker _ticker;
   Duration _lastTick = Duration.zero;
@@ -50,6 +50,7 @@ class _SequencePlayerState extends State<SequencePlayer>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _c = TimelineController(
       widget.timeline,
       speed: widget.config.animationSpeed,
@@ -83,6 +84,7 @@ class _SequencePlayerState extends State<SequencePlayer>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _ticker.dispose();
     _posSub?.cancel();
     _stateSub?.cancel();
@@ -90,6 +92,12 @@ class _SequencePlayerState extends State<SequencePlayer>
     _c.removeStepListener(_onStep);
     _audio?.stop();
     super.dispose();
+  }
+
+  /// Leaving the app pauses the animation and its sound instead of letting them run on.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed && _c.isPlaying) _pause();
   }
 
   void _onTick(Duration elapsed) {

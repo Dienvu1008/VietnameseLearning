@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:learning_core/learning_core.dart';
 import 'package:path_provider/path_provider.dart';
@@ -29,11 +31,12 @@ Future<AppState> buildAppState({
 }) async {
   final events = LearningEventBus();
   final progress = DriftProgressRepository(db);
+  final settings = DriftSettingsRepository(db);
   final services = AppServices(
     pack: pack,
     learners: DriftLearnerRepository(db),
     progress: progress,
-    settings: DriftSettingsRepository(db),
+    settings: settings,
     recordings: DriftRecordingRepository(db),
     progressService: ProgressService(progress: progress, events: events),
     events: events,
@@ -41,6 +44,12 @@ Future<AppState> buildAppState({
     recorder: recorder,
     speech: speech,
     recordingFiles: recordingFiles,
+    parentPin: ParentPinService(
+      settings,
+      // Hashing runs off the UI isolate so entering a PIN never freezes the screen.
+      derive: (pin, salt, iterations) =>
+          Isolate.run(() => pbkdf2(pin, salt, iterations)),
+    ),
   );
   final state = AppState(services);
   await state.load();

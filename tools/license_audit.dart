@@ -25,10 +25,11 @@ String classify(String text) {
   return 'UNKNOWN (review manually)';
 }
 
-void main() {
+void main(List<String> args) {
   final config = jsonDecode(
     File('.dart_tool/package_config.json').readAsStringSync(),
   ) as Map<String, Object?>;
+  final lockSources = _lockSources();
   final rows = <(String, String, String, String)>[];
   for (final p
       in (config['packages']! as List<Object?>).cast<Map<String, Object?>>()) {
@@ -52,14 +53,7 @@ void main() {
         break;
       }
     }
-    final source =
-        dir.path.contains('hosted') ||
-            dir.path.contains('pub-cache') ||
-            dir.path.contains('Pub/Cache')
-        ? 'pub.dev'
-        : dir.path.contains('git')
-        ? 'git'
-        : 'path/sdk';
+    final source = lockSources[name] ?? 'path/sdk';
     rows.add((name, license, source, (p['languageVersion'] ?? '') as String));
   }
   rows.sort((a, b) => a.$1.compareTo(b.$1));
@@ -72,8 +66,45 @@ void main() {
   for (final r in rows) {
     stdout.writeln('| ${r.$1} | ${r.$2} | ${r.$3} |');
   }
+  if (args.contains('--check')) {
+    // Copyleft, unknown, or missing licenses (outside the SDK and this repo) fail the check.
+    final bad = rows
+        .where(
+          (r) =>
+              r.$2.startsWith('GPL') ||
+              r.$2.startsWith('LGPL') ||
+              r.$2.startsWith('UNKNOWN') ||
+              (r.$2 == 'NO LICENSE FILE' && r.$3 != 'path/sdk'),
+        )
+        .toList();
+    if (bad.isNotEmpty) {
+      stderr.writeln(
+        'License check failed: ${bad.map((b) => '${b.$1} (${b.$2})').join(', ')}',
+      );
+      exit(1);
+    }
+  }
   stdout.writeln();
   stdout.writeln(
     'Totals: ${byLicense.entries.map((e) => '${e.key}: ${e.value}').join(', ')}',
   );
+}
+
+/// Package -> where it comes from, read from pubspec.lock (hosted, git, path or sdk).
+Map<String, String> _lockSources() {
+  final out = <String, String>{};
+  String? current;
+  for (final line in File('pubspec.lock').readAsLinesSync()) {
+    final pkg = RegExp(r'^  ([A-Za-z0-9_]+):').firstMatch(line);
+    if (pkg != null) current = pkg.group(1);
+    final src = RegExp(r'^    source: (\w+)').firstMatch(line);
+    if (src != null && current != null) {
+      out[current] = switch (src.group(1)) {
+        'hosted' => 'pub.dev',
+        'git' => 'git',
+        _ => 'path/sdk',
+      };
+    }
+  }
+  return out;
 }

@@ -84,6 +84,16 @@ void main() {
     });
   });
 
+  group('repository setup', () {
+    test('the app analysis excludes the independent packages', () {
+      // Packages have their own dependency sets and are analysed by their own CI job.
+      expect(
+        File('analysis_options.yaml').readAsStringSync(),
+        contains('packages/**'),
+      );
+    });
+  });
+
   group('licenses', () {
     test(
       'the Noto Sans OFL text from the Sketch package is registered',
