@@ -8,6 +8,7 @@ import 'content_models.dart';
 import 'content_pack.dart';
 import '../curriculum/curriculum_models.dart';
 import '../curriculum/curriculum_validator.dart';
+import '../audio/audio_qa.dart';
 import 'content_source.dart';
 import 'json_node.dart';
 
@@ -56,13 +57,17 @@ class ValidatorOptions {
   const ValidatorOptions(
       {this.requireAudio = false,
       this.requireImages = false,
-      this.verifyChecksums = true});
+      this.verifyChecksums = true,
+      this.analyzeAudio = true});
 
   /// Treat a missing audio reference on a learnable item as an error. Packs
   /// that are still waiting for recordings keep this off and get warnings.
   final bool requireAudio;
   final bool requireImages;
   final bool verifyChecksums;
+
+  /// Run the technical audio checks (silence, clipping, length, metadata).
+  final bool analyzeAudio;
 }
 
 const _letterUnits = {
@@ -161,6 +166,7 @@ Future<ValidationReport> validatePack(ContentSource source,
   // --- assets
   final assetsById = {for (final a in m.assets) a.id: a};
   final referencedAssets = <String>{};
+  final unanalysedAudio = <String>[];
   for (final a in m.assets) {
     final where = 'asset ${a.id}';
     if (!_sha256.hasMatch(a.sha256)) {
@@ -174,8 +180,9 @@ Future<ValidationReport> validatePack(ContentSource source,
       err('asset.missing', 'File "${a.path}" does not exist.', where: where);
       continue;
     }
+    Uint8List? bytes;
     if (options.verifyChecksums && _sha256.hasMatch(a.sha256)) {
-      final Uint8List bytes = await source.readBytes(a.path);
+      bytes = await source.readBytes(a.path);
       final actual = crypto.sha256.convert(bytes).toString();
       if (actual != a.sha256) {
         err('asset.checksum',
@@ -183,6 +190,21 @@ Future<ValidationReport> validatePack(ContentSource source,
             where: where);
       }
     }
+    if (options.analyzeAudio && a.kind == AssetKind.audio) {
+      bytes ??= await source.readBytes(a.path);
+      final audit = auditAudioAsset(a, bytes);
+      for (final i in audit.issues) {
+        if (i.code == 'audio.unanalysed') {
+          unanalysedAudio.add(a.id);
+        } else {
+          issues.add(i);
+        }
+      }
+    }
+  }
+  if (unanalysedAudio.isNotEmpty) {
+    warn('audio.unanalysed',
+        '${unanalysedAudio.length} audio file(s) are not WAV and were not analysed: ${unanalysedAudio.take(4).join(', ')}.');
   }
 
   bool assetOk(String? id, AssetKind kind, String where) {
@@ -625,6 +647,63 @@ Future<ValidationReport> validatePack(ContentSource source,
     warn('asset.unused', 'Asset is not referenced.', where: 'asset ${a.id}');
   }
 
+  // --- audio production metadata
+  const accents = {'northern', 'central', 'southern', 'unspecified'};
+  const qualities = {'studio', 'home', 'synthetic', 'unknown'};
+  final sentenceRefs = {
+    for (final r in pack.readings.values)
+      for (final s in r.sentences) '${r.id}/${s.id}',
+  };
+  for (final a in m.assets.where((a) => a.audio != null)) {
+    final meta = a.audio!;
+    final where = 'asset ${a.id}';
+    if (meta.contentType != AudioContentType.feedback &&
+        meta.language != 'vi') {
+      err('audio.language',
+          'Speech content must be language "vi" (found "${meta.language}").',
+          where: where);
+    }
+    if (!accents.contains(meta.accent))
+      err('audio.accent', 'Accent must be one of ${accents.join(', ')}.',
+          where: where);
+    if (!qualities.contains(meta.quality))
+      err('audio.quality', 'Quality must be one of ${qualities.join(', ')}.',
+          where: where);
+    if (meta.production.index >= AudioProduction.recorded.index &&
+        !meta.synthetic &&
+        (meta.speakerId == null || meta.speakerId!.trim().isEmpty)) {
+      err('audio.speaker', 'A recorded asset needs a speakerId.', where: where);
+    }
+    if (meta.synthetic &&
+        meta.production == AudioProduction.linguisticallyReviewed) {
+      err('audio.review',
+          'Generated sound cannot be marked linguistically reviewed.',
+          where: where);
+    }
+    if (meta.synthetic != (meta.quality == 'synthetic')) {
+      warn('audio.synthetic',
+          'synthetic and quality "synthetic" should agree, so computer-made sound is never presented as human.',
+          where: where);
+    }
+    for (final ref in meta.contentRefs) {
+      if (!pack.items.containsKey(ref) && !sentenceRefs.contains(ref)) {
+        err('ref.audioContent',
+            'contentRef "$ref" is neither an item id nor "readingId/sentenceId".',
+            where: where);
+      }
+    }
+  }
+  for (final item in pack.items.values) {
+    final meta =
+        item.audioAsset == null ? null : assetsById[item.audioAsset]?.audio;
+    if (meta != null &&
+        meta.contentRefs.isNotEmpty &&
+        !meta.contentRefs.contains(item.id)) {
+      warn('audio.contentRef',
+          'Asset "${item.audioAsset}" does not list this item in its contentRefs.',
+          where: 'item ${item.id}');
+    }
+  }
   validateAlignment(pack, curriculum, issues.add);
 
   return ValidationReport(issues, packId: m.id, packVersion: m.version);

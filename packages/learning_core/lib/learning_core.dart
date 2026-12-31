@@ -2,6 +2,8 @@
 /// Pure Dart. Platform capabilities are declared in `ports.dart`.
 library;
 
+export 'src/audio/audio_qa.dart';
+export 'src/audio/wav_analysis.dart';
 export 'src/content/content_models.dart';
 export 'src/content/content_pack.dart';
 export 'src/content/content_source.dart';
