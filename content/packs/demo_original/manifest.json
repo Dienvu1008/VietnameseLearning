@@ -26,11 +26,12 @@
     {"id": "sfx.tap", "path": "audio/sfx_tap.wav", "kind": "audio", "mime": "audio/wav", "durationMs": 80, "sha256": "f728d9a38575ad4ce6ec98c82dd4d2f464eebd072fc0ec6ea0c6efd3eb8b4ff0"}
   ],
   "sounds": {"correct": "sfx.correct", "tryAgain": "sfx.try-again", "complete": "sfx.complete", "tap": "sfx.tap"},
+  "alignment": {"curriculum": "vn.literacy.app", "curriculumVersion": "0.1.0", "review": {"status": "educator_review_required", "history": []}},
   "files": {
     "lexicon": "lexicon.json",
     "sequences": ["sequences.json"],
     "exercises": ["exercises.json"],
     "readings": ["readings.json"],
-    "lessons": ["lessons/l01.json", "lessons/l02.json", "lessons/l03.json"]
+    "lessons": ["lessons/l01.json", "lessons/l02.json", "lessons/l03.json", "lessons/l04.json"]
   }
 }

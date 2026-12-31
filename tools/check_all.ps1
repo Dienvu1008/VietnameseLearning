@@ -16,7 +16,10 @@ foreach ($p in 'phonics_engine', 'learning_core') {
   Pop-Location
 }
 Push-Location "$root/packages/learning_core"
-foreach ($pack in Get-ChildItem "$root/content/packs" -Directory) {
+foreach ($cur in Get-ChildItem "$root/content/curricula" -Directory) {
+  Step "curriculum validation $($cur.Name)" { dart run learning_core:validate_curriculum $cur.FullName }
+}
+foreach ($pack in @(Get-ChildItem "$root/content/packs" -Directory) + @(Get-ChildItem "$root/content/templates" -Directory)) {
   Step "content validation $($pack.Name)" { dart run learning_core:validate_content $pack.FullName }
 }
 Pop-Location

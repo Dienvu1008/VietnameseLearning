@@ -1,0 +1,9 @@
+{"exercises": [
+  {
+    "id": "ex.choice", "type": "multipleChoice", "items": ["word.ba"], "difficulty": 1,
+    "outcomes": ["pre.lang.word-picture-match"],
+    "prompt": {"text": "Chọn chữ đúng"},
+    "choices": [{"id": "a", "text": "ba"}, {"id": "b", "text": "bò"}],
+    "correct": ["a"]
+  }
+]}

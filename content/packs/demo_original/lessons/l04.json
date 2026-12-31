@@ -1,0 +1,25 @@
+{
+  "id": "lesson.04",
+  "order": 4,
+  "title": "Tiếng bắt đầu giống nhau",
+  "topic": {"id": "topic.first-sounds", "title": "Âm đầu"},
+  "objectives": [
+    "Hear that some words begin with the same sound.",
+    "Match a picture with its word.",
+    "See that the letter c and the letter b start different words."
+  ],
+  "modes": {
+    "preschool": {
+      "outcomes": ["pre.lang.initial-sound", "pre.lang.name-familiar-things", "pre.lang.word-picture-match", "pre.lang.letter-recognition"],
+      "learn": ["letter.b", "word.cua", "word.cam", "word.bo"],
+      "exercises": ["ex.l4.same-start-c", "ex.l4.same-start-b", "ex.l4.pic-word-cam", "ex.l4.first-letter-cua"],
+      "readings": ["read.l4.short"]
+    },
+    "grade1": {
+      "outcomes": ["g1.lang.letters-and-sounds", "g1.lang.spelling-conventions", "g1.lang.topic-vocabulary", "g1.read.sentences", "g1.write.copy-words"],
+      "learn": ["letter.b", "word.cua", "word.cam", "word.bo", "word.bong", "word.keo"],
+      "exercises": ["ex.l4.first-letter-cua", "ex.l4.first-letter-bo", "ex.l4.spell-keo", "ex.l4.order-sentence", "ex.l4.type-bong"],
+      "readings": ["read.l4"]
+    }
+  }
+}

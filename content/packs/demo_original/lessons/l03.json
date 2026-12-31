@@ -10,11 +10,13 @@
   ],
   "modes": {
     "preschool": {
+      "outcomes": ["pre.lang.tone-difference", "pre.lang.name-familiar-things", "pre.lang.word-picture-match", "pre.lang.repeat-short-sentence"],
       "learn": ["syl.ba", "syl.ba-huyen", "syl.ba-sac", "word.mua", "word.troi-mua"],
       "exercises": ["ex.l3.choice-rain", "ex.l3.tones-match-3", "ex.l3.tone-huyen"],
       "readings": ["read.l3.short"]
     },
     "grade1": {
+      "outcomes": ["g1.lang.tones", "g1.lang.syllable-structure", "g1.read.decode-syllables", "g1.read.sentences", "g1.write.copy-words", "g1.write.letters-syllables"],
       "learn": ["syl.ba", "syl.ba-huyen", "syl.ba-sac", "syl.ba-hoi", "syl.ba-nga", "syl.ba-nang", "word.troi", "word.mua", "word.nguoi", "word.troi-mua", "word.me", "word.be"],
       "exercises": ["ex.l3.tone-huyen", "ex.l3.tone-sac", "ex.l3.tones-match-6", "ex.l3.complete-troi", "ex.l3.order", "ex.l3.type-nguoi", "ex.l3.write-mua"],
       "readings": ["read.l3"]
