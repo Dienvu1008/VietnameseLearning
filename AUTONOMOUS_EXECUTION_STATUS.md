@@ -10,4 +10,4 @@
 | 05 Adaptive learning and progress | Complete | 20 + 5 + 3 tests |
 | 06 Quality, release preparation | Complete except manual device checks | RELEASE_READINESS.md |
 
-Latest CI result: see the Actions tab of https://github.com/Dienvu1008/VietnameseLearning (updated in the final report).
+Latest CI result: run 52889217785 on commit 41b4236 succeeded in all jobs (packages x2, content, app, Windows integration tests, Windows build, Android build). The two earlier runs failed for the reasons recorded in AUTONOMOUS_EXECUTION_LOG.md and were fixed.

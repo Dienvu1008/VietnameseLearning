@@ -26,7 +26,7 @@ Nothing in this project is hardware verified.
 | Events for a future reward kit | I U | `lesson_completed`, `exercise_completed`, `skill_progressed`, `reading_activity_completed`. No consumer |
 | Accessibility | I W | Automated guidelines and font scale. No manual screen-reader pass |
 | Offline and privacy guards | I W | Tested by scanning source and manifest |
-| CI | I | Workflow pinned to Flutter 3.47.2; see AUTONOMOUS_EXECUTION_STATUS.md for the latest run |
+| CI | I G | All jobs green on 41b4236, including Windows integration tests and both builds on GitHub runners |
 | Windows release build | P | 32 MB; starts and creates its database |
 | Android release build | P (build only) | 58.8 MB, debug-signed, never installed or run |
 
