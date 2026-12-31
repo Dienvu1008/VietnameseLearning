@@ -1,9 +1,9 @@
-﻿name: phonics_engine
+name: phonics_engine
 description: Pure Dart Vietnamese orthography, syllable structure and tone engine. No Flutter dependency.
 version: 0.1.0
 publish_to: none
 environment:
   sdk: ">=3.5.0 <4.0.0"
 dev_dependencies:
-  lints: ^5.0.0
+  lints: ^6.1.0
   test: ^1.25.0
