@@ -29,6 +29,7 @@ void main(List<String> args) {
   final config = jsonDecode(
     File('.dart_tool/package_config.json').readAsStringSync(),
   ) as Map<String, Object?>;
+  final lockSources = _lockSources();
   final rows = <(String, String, String, String)>[];
   for (final p
       in (config['packages']! as List<Object?>).cast<Map<String, Object?>>()) {
@@ -52,14 +53,7 @@ void main(List<String> args) {
         break;
       }
     }
-    final source =
-        dir.path.contains('hosted') ||
-            dir.path.contains('pub-cache') ||
-            dir.path.contains('Pub/Cache')
-        ? 'pub.dev'
-        : dir.path.contains('git')
-        ? 'git'
-        : 'path/sdk';
+    final source = lockSources[name] ?? 'path/sdk';
     rows.add((name, license, source, (p['languageVersion'] ?? '') as String));
   }
   rows.sort((a, b) => a.$1.compareTo(b.$1));
@@ -94,4 +88,23 @@ void main(List<String> args) {
   stdout.writeln(
     'Totals: ${byLicense.entries.map((e) => '${e.key}: ${e.value}').join(', ')}',
   );
+}
+
+/// Package -> where it comes from, read from pubspec.lock (hosted, git, path or sdk).
+Map<String, String> _lockSources() {
+  final out = <String, String>{};
+  String? current;
+  for (final line in File('pubspec.lock').readAsLinesSync()) {
+    final pkg = RegExp(r'^  ([A-Za-z0-9_]+):').firstMatch(line);
+    if (pkg != null) current = pkg.group(1);
+    final src = RegExp(r'^    source: (\w+)').firstMatch(line);
+    if (src != null && current != null) {
+      out[current] = switch (src.group(1)) {
+        'hosted' => 'pub.dev',
+        'git' => 'git',
+        _ => 'path/sdk',
+      };
+    }
+  }
+  return out;
 }

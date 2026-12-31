@@ -18,5 +18,6 @@ export 'src/progress/progress_service.dart';
 export 'src/progress/repositories.dart';
 export 'src/progress/review_planner.dart';
 export 'src/reading/reading_assessment.dart';
+export 'src/security/parent_pin.dart';
 export 'src/timeline/timeline.dart';
 export 'src/timeline/timeline_controller.dart';

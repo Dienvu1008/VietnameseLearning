@@ -6,6 +6,7 @@ import 'package:learning_core/learning_core.dart';
 import '../../app/app_scope.dart';
 import '../../ui/responsive.dart';
 import '../../ui/strings.dart';
+import 'pin_widgets.dart';
 
 /// Parent area: a simple arithmetic gate, then progress, recordings and data deletion.
 /// The gate keeps young children out; it is not a security feature.
@@ -18,6 +19,14 @@ class ParentScreen extends StatefulWidget {
 
 class _ParentScreenState extends State<ParentScreen> {
   bool _open = false;
+  Future<bool>? _hasPin;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Decided once when the screen opens: a PIN set inside the dashboard does not re-lock it.
+    _hasPin ??= context.services.parentPin.isSet();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +37,16 @@ class _ParentScreenState extends State<ParentScreen> {
           maxWidth: 820,
           child: _open
               ? const _Dashboard()
-              : _Gate(onPassed: () => setState(() => _open = true)),
+              : FutureBuilder<bool>(
+                  future: _hasPin,
+                  builder: (context, snap) {
+                    if (!snap.hasData) return const SizedBox.shrink();
+                    void open() => setState(() => _open = true);
+                    return snap.data!
+                        ? PinGate(onPassed: open)
+                        : _Gate(onPassed: open);
+                  },
+                ),
         ),
       ),
     );
@@ -367,6 +385,8 @@ class _DashboardState extends State<_Dashboard> {
                     onPressed: () => _deleteRecording(r),
                   ),
                 ),
+            const Divider(height: 32),
+            const PinSettingsSection(),
             const Divider(height: 32),
             Text(S.writingTitle, style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),

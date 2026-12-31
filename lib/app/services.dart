@@ -22,8 +22,10 @@ class AppServices {
     required this.speech,
     required this.recordingFiles,
     Map<String, InkSurfaceFactory>? inkFactories,
+    ParentPinService? parentPin,
     Clock? clock,
   }) : clock = clock ?? DateTime.now,
+       parentPin = parentPin ?? ParentPinService(settings, clock: clock),
        inkFactories =
            inkFactories ??
            {'basic': BasicInkSurface.new, 'sketch': SketchInkSurface.new};
@@ -42,7 +44,10 @@ class AppServices {
   /// Recordings are stored in the private app documents folder.
   final RecordingFiles recordingFiles;
 
-  /// Writing areas by id. asic is the default; sketch is the optional Sketch adapter.
+  /// Optional local parent PIN (see ParentPinService for the threat model).
+  final ParentPinService parentPin;
+
+  /// Writing areas by id: the built-in canvas (default) and the optional Sketch adapter.
   final Map<String, InkSurfaceFactory> inkFactories;
 
   /// The writing area used by handwriting exercises (chosen in the parent area).

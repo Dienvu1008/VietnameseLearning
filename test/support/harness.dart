@@ -66,6 +66,7 @@ class Harness {
       recorder: h.recorder,
       speech: speech,
       recordingFiles: h.files,
+      parentPin: ParentPinService(h.settings, clock: h.now, iterations: 20),
       clock: h.now,
     );
     h.state = AppState(h.services);
