@@ -25,7 +25,7 @@ String classify(String text) {
   return 'UNKNOWN (review manually)';
 }
 
-void main() {
+void main(List<String> args) {
   final config = jsonDecode(
     File('.dart_tool/package_config.json').readAsStringSync(),
   ) as Map<String, Object?>;
@@ -71,6 +71,24 @@ void main() {
   stdout.writeln('|---|---|---|');
   for (final r in rows) {
     stdout.writeln('| ${r.$1} | ${r.$2} | ${r.$3} |');
+  }
+  if (args.contains('--check')) {
+    // Copyleft, unknown, or missing licenses (outside the SDK and this repo) fail the check.
+    final bad = rows
+        .where(
+          (r) =>
+              r.$2.startsWith('GPL') ||
+              r.$2.startsWith('LGPL') ||
+              r.$2.startsWith('UNKNOWN') ||
+              (r.$2 == 'NO LICENSE FILE' && r.$3 != 'path/sdk'),
+        )
+        .toList();
+    if (bad.isNotEmpty) {
+      stderr.writeln(
+        'License check failed: ${bad.map((b) => '${b.$1} (${b.$2})').join(', ')}',
+      );
+      exit(1);
+    }
   }
   stdout.writeln();
   stdout.writeln(

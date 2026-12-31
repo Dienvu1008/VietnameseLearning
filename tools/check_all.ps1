@@ -16,13 +16,19 @@ foreach ($p in 'phonics_engine', 'learning_core') {
   Pop-Location
 }
 Push-Location "$root/packages/learning_core"
-Step 'content validation' { dart run learning_core:validate_content ../../content/packs/demo_original }
+foreach ($pack in Get-ChildItem "$root/content/packs" -Directory) {
+  Step "content validation $($pack.Name)" { dart run learning_core:validate_content $pack.FullName }
+}
+Pop-Location
+Push-Location $root
+Step 'repository hygiene' { dart run tools/check_hygiene.dart }
 Pop-Location
 if (-not $SkipApp) {
   Push-Location $root
   Step 'app pub get' { flutter pub get }
   Step 'app format' { dart format --output=none --set-exit-if-changed lib test integration_test }
   Step 'app analyze' { flutter analyze --fatal-infos }
+  Step 'license check' { dart run tools/license_audit.dart --check }
   Step 'app test' { flutter test }
   Pop-Location
 }

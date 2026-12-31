@@ -1,45 +1,98 @@
 name: CI
+
+# Which jobs run for which changes is documented in docs/CI.md.
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
+  schedule:
+    - cron: '17 3 * * *' # nightly full regression
+  workflow_dispatch:
+
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+
+env:
+  FLUTTER_VERSION: '3.47.2'
+  DART_VERSION: '3.13.2'
+
 jobs:
+  # Decides what a pull request touches. Everything else (push to main, tags,
+  # nightly schedule, manual run) runs the full pipeline.
   changes:
     runs-on: ubuntu-latest
     outputs:
-      packages: ${{ steps.f.outputs.packages }}
-      content: ${{ steps.f.outputs.content }}
-      app: ${{ steps.f.outputs.app }}
+      dart: ${{ github.event_name != 'pull_request' || steps.f.outputs.dart == 'true' }}
+      content: ${{ github.event_name != 'pull_request' || steps.f.outputs.content == 'true' }}
+      app: ${{ github.event_name != 'pull_request' || steps.f.outputs.app == 'true' }}
+      android: ${{ github.event_name != 'pull_request' || steps.f.outputs.android == 'true' }}
+      windows: ${{ github.event_name != 'pull_request' || steps.f.outputs.windows == 'true' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
         id: f
+        if: github.event_name == 'pull_request'
         with:
           filters: |
-            packages:
+            dart:
               - 'packages/**'
+              - 'tools/**'
+              - '.github/**'
             content:
               - 'content/**'
               - 'packages/learning_core/**'
               - 'packages/phonics_engine/**'
+              - '.github/**'
             app:
               - 'lib/**'
               - 'test/**'
               - 'integration_test/**'
               - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - 'analysis_options.yaml'
               - 'packages/**'
               - 'content/**'
+              - 'tools/**'
               - 'android/**'
               - 'windows/**'
+              - '.github/**'
+            android:
+              - 'android/**'
+              - 'lib/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - 'packages/**'
+              - 'content/**'
+              - '.github/**'
+            windows:
+              - 'windows/**'
+              - 'lib/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - 'packages/**'
+              - 'content/**'
+              - '.github/**'
+
+  # Cheap, runs for every change including documentation-only ones.
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the history is scanned for signing keys and secrets
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ env.DART_VERSION }}
+      - run: dart run tools/check_hygiene.dart
+
   packages:
     needs: changes
-    if: needs.changes.outputs.packages == 'true' || github.event_name == 'push'
+    if: needs.changes.outputs.dart == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -49,38 +102,43 @@ jobs:
       run:
         working-directory: packages/${{ matrix.package }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: 3.13.2
+          sdk: ${{ env.DART_VERSION }}
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: dart analyze --fatal-infos
       - run: dart test
+
   content:
     needs: changes
-    if: needs.changes.outputs.content == 'true' || github.event_name == 'push'
+    if: needs.changes.outputs.content == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: packages/learning_core
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: 3.13.2
+          sdk: ${{ env.DART_VERSION }}
       - run: dart pub get
-      - name: Validate demo content pack
-        run: dart run learning_core:validate_content ../../content/packs/demo_original
+      - name: Validate every content pack
+        run: |
+          for pack in ../../content/packs/*/; do
+            dart run learning_core:validate_content "$pack"
+          done
+
   app:
     needs: changes
-    if: needs.changes.outputs.app == 'true' || github.event_name == 'push'
+    if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.47.2
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get
@@ -89,59 +147,81 @@ jobs:
           dart run build_runner build
           dart format lib/data
           git diff --exit-code -- lib/data
-      - run: dart format --output=none --set-exit-if-changed lib test integration_test
+      - run: dart format --output=none --set-exit-if-changed lib test integration_test tools
       - run: flutter analyze --fatal-infos
+      - run: dart run tools/license_audit.dart --check
       - run: flutter test
-  build-windows:
-    needs: [packages, content, app]
-    if: github.event_name == 'push'
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.47.2
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter build windows --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: windows-release
-          path: build/windows/x64/runner/Release
-          retention-days: 7
-  build-android:
-    needs: [packages, content, app]
-    if: github.event_name == 'push'
+
+  android:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.47.2
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get
       - run: flutter build apk --release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
         with:
           name: android-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
-  integration-windows:
-    needs: [packages, content, app]
-    if: github.event_name == 'push'
+
+  windows:
+    needs: changes
+    if: needs.changes.outputs.windows == 'true'
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.47.2
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
+        with:
+          name: windows-release
+          path: build/windows/x64/runner/Release
+          retention-days: 7
+
+  integration-windows:
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get
       - run: flutter test integration_test/app_test.dart -d windows
+
+  # The single required check. A skipped job is fine (nothing it covers changed);
+  # a failed or cancelled job is not. Make this the required status in branch rules.
+  ci-ok:
+    if: always()
+    needs: [changes, hygiene, packages, content, app, android, windows, integration-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify no job failed
+        run: |
+          echo '${{ toJSON(needs) }}'
+          if [ "${{ contains(needs.*.result, 'failure') }}" = "true" ] || [ "${{ contains(needs.*.result, 'cancelled') }}" = "true" ]; then
+            echo "A required job failed or was cancelled."
+            exit 1
+          fi
