@@ -69,7 +69,7 @@ Not done and not verifiable here: installing an MSIX, upgrade behaviour, where W
 - Jobs: `validate` (version, hygiene), `test` (licence audit, analyze, all tests), `android` (AAB and APK), `windows` (zip), `draft-release` (tags only, creates a draft).
 - Dry run: no key secrets are read, the Android artifact is named `android-DRYRUN-debug-signed`, no release is created.
 - Permissions: read-only everywhere except `draft-release`, which has `contents: write`.
-- The workflow has not been run. The first dry run should be done from the Actions tab before the first tag. A run on a tag cannot be undone as cleanly as a dry run, so do the dry run first.
+- A manual dry run on `main` commit 8f5f6e1 succeeded (run 52918233243: validate, test, android, windows; draft-release skipped). That run used the debug key and so exercised neither the secrets path nor the draft-release job. Both are untested until the first real tag. Repeat a dry run before tagging.
 
 ## Checks before a release
 

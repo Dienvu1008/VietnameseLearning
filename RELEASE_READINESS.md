@@ -84,5 +84,5 @@ Blockers before any store publication (owner actions):
 4. Educator review of curriculum outcomes and phonics rules; reading of the official texts.
 5. Human recordings with speaker consent, if the listing promises recorded voice.
 6. Tests on physical Android devices and a clean Windows machine; a usability test with children.
-7. A first dry run of `release.yml`.
+7. A repeat dry run of `release.yml` before tagging (one dry run passed; secrets and draft release untested).
 8. Enable branch protection on `main` requiring `ci-ok`.

@@ -21,7 +21,7 @@ Baseline: `main` at `f198a7e` (green CI run 52890476260). Updated as work packag
 | 15 | privacy | Data inventory, flows, policy draft, store checklists with researched requirements | documents; deletion tests exist | done |
 | 16 | 11 | Android signing configuration without secrets, R8 evaluation, identifiers, versioning | release build | done |
 | 17 | 11 | Windows packaging strategy (MSIX evaluation) | document, trial where feasible | evaluated in a document, not built |
-| 18 | 11 | Release workflow with version check and dry run | workflow dry run | written, dry run not yet executed |
+| 18 | 11 | Release workflow with version check and dry run | workflow dry run | done: dry run passed (run 52918233243); secrets path untested |
 | 19 | final | Status documents synchronised; final report | CI on final `main` | planned |
 
 Rules followed: every claim names its verification level; draft content is labelled; nothing is marked educator-reviewed, approved, or hardware-verified without a person doing it.
