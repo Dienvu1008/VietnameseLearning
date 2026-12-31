@@ -1,0 +1,23 @@
+{
+  "id": "lesson.02",
+  "order": 2,
+  "title": "Hoa và quả",
+  "topic": {"id": "topic.plants", "title": "Cây cối"},
+  "objectives": [
+    "Notice the medial o in hoa and the initial consonant qu in quả.",
+    "Match pictures with words.",
+    "Read short sentences about flowers and fruit."
+  ],
+  "modes": {
+    "preschool": {
+      "learn": ["letter.o", "word.hoa", "word.qua", "word.nha", "word.com"],
+      "exercises": ["ex.l2.choice-flower", "ex.l2.choice-fruit", "ex.l2.trace-o"],
+      "readings": ["read.l2.short"]
+    },
+    "grade1": {
+      "learn": ["letter.qu", "word.hoa", "word.hoa-hong", "word.qua", "word.nha", "word.com", "word.thuyen", "word.khuya"],
+      "exercises": ["ex.l2.match-words", "ex.l2.missing-hoa", "ex.l2.missing-qua", "ex.l2.order", "ex.l2.type-qua", "ex.l2.write-hoa"],
+      "readings": ["read.l2"]
+    }
+  }
+}

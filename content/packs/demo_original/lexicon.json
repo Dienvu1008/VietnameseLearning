@@ -1,0 +1,34 @@
+{
+  "items": [
+    {"id": "letter.a", "kind": "letter", "text": "a"},
+    {"id": "letter.c", "kind": "letter", "text": "c"},
+    {"id": "letter.o", "kind": "letter", "text": "o"},
+    {"id": "letter.qu", "kind": "letter", "text": "qu"},
+
+    {"id": "syl.ca", "kind": "syllable", "text": "ca", "sequence": "seq.syl-ca"},
+    {"id": "syl.ca-sac", "kind": "syllable", "text": "cá", "sequence": "seq.syl-ca-sac"},
+    {"id": "syl.con", "kind": "syllable", "text": "con", "sequence": "seq.syl-con"},
+    {"id": "syl.ba", "kind": "syllable", "text": "ba", "sequence": "seq.tone-ba"},
+    {"id": "syl.ba-huyen", "kind": "syllable", "text": "bà", "sequence": "seq.tone-ba-huyen"},
+    {"id": "syl.ba-sac", "kind": "syllable", "text": "bá", "sequence": "seq.tone-ba-sac"},
+    {"id": "syl.ba-hoi", "kind": "syllable", "text": "bả", "sequence": "seq.tone-ba-hoi"},
+    {"id": "syl.ba-nga", "kind": "syllable", "text": "bã", "sequence": "seq.tone-ba-nga"},
+    {"id": "syl.ba-nang", "kind": "syllable", "text": "bạ", "sequence": "seq.tone-ba-nang"},
+
+    {"id": "word.con-ca", "kind": "word", "text": "con cá", "illustration": {"emoji": "🐟"}, "meaning": "fish", "sequence": "seq.con-ca"},
+    {"id": "word.ba", "kind": "word", "text": "bà", "illustration": {"emoji": "👵"}, "meaning": "grandmother", "sequence": "seq.ba"},
+    {"id": "word.hoa", "kind": "word", "text": "hoa", "illustration": {"emoji": "🌸"}, "meaning": "flower", "sequence": "seq.hoa"},
+    {"id": "word.hoa-hong", "kind": "word", "text": "hoa hồng", "illustration": {"emoji": "🌹"}, "meaning": "rose", "sequence": "seq.hoa-hong"},
+    {"id": "word.qua", "kind": "word", "text": "quả", "illustration": {"emoji": "🍎"}, "meaning": "fruit", "sequence": "seq.qua"},
+    {"id": "word.nha", "kind": "word", "text": "nhà", "illustration": {"emoji": "🏠"}, "meaning": "house", "sequence": "seq.nha"},
+    {"id": "word.com", "kind": "word", "text": "cơm", "illustration": {"emoji": "🍚"}, "meaning": "rice", "sequence": "seq.com"},
+    {"id": "word.me", "kind": "word", "text": "mẹ", "illustration": {"emoji": "👩"}, "meaning": "mother", "sequence": "seq.me"},
+    {"id": "word.be", "kind": "word", "text": "bé", "illustration": {"emoji": "👶"}, "meaning": "baby, little child", "sequence": "seq.be"},
+    {"id": "word.mua", "kind": "word", "text": "mưa", "illustration": {"emoji": "🌧️"}, "meaning": "rain", "sequence": "seq.mua"},
+    {"id": "word.troi", "kind": "word", "text": "trời", "illustration": {"emoji": "☁️"}, "meaning": "sky", "sequence": "seq.troi"},
+    {"id": "word.nguoi", "kind": "word", "text": "người", "illustration": {"emoji": "🧑"}, "meaning": "person", "sequence": "seq.nguoi"},
+    {"id": "word.troi-mua", "kind": "phrase", "text": "trời mưa", "illustration": {"emoji": "🌧️"}, "meaning": "it is raining", "sequence": "seq.troi-mua"},
+    {"id": "word.thuyen", "kind": "word", "text": "thuyền", "illustration": {"emoji": "⛵"}, "meaning": "boat", "sequence": "seq.thuyen"},
+    {"id": "word.khuya", "kind": "word", "text": "khuya", "illustration": {"emoji": "🌙"}, "meaning": "late at night", "sequence": "seq.khuya"}
+  ]
+}

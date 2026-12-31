@@ -1,0 +1,44 @@
+{
+  "sequences": [
+    {
+      "id": "seq.con-ca",
+      "item": "word.con-ca",
+      "appearance": "reveal",
+      "note": "Hand-written steps: sound by sound, syllable by syllable. Original demo sequence, not a claim about any textbook method.",
+      "steps": [
+        {"id": "c", "label": "c", "durationMs": 1100, "targets": [{"syllable": 0, "part": "onset"}]},
+        {"id": "on", "label": "on", "durationMs": 1100, "targets": [{"syllable": 0, "part": "rhyme"}]},
+        {"id": "con", "label": "con", "durationMs": 1300, "targets": [{"syllable": 0, "part": "syllable"}]},
+        {"id": "c2", "label": "c", "durationMs": 1100, "targets": [{"syllable": 1, "part": "onset"}]},
+        {"id": "a", "label": "á", "durationMs": 1100, "targets": [{"syllable": 1, "part": "nucleus"}]},
+        {"id": "ca", "label": "cá", "durationMs": 1300, "targets": [{"syllable": 1, "part": "syllable"}]},
+        {"id": "word", "label": "con cá", "durationMs": 1600, "targets": [{"part": "syllable"}]}
+      ]
+    },
+    {"id": "seq.syl-ca", "item": "syl.ca", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.syl-ca-sac", "item": "syl.ca-sac", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.syl-con", "item": "syl.con", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}},
+
+    {"id": "seq.tone-ba", "item": "syl.ba", "appearance": "highlight", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.tone-ba-huyen", "item": "syl.ba-huyen", "appearance": "highlight", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.tone-ba-sac", "item": "syl.ba-sac", "appearance": "highlight", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.tone-ba-hoi", "item": "syl.ba-hoi", "appearance": "highlight", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.tone-ba-nga", "item": "syl.ba-nga", "appearance": "highlight", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.tone-ba-nang", "item": "syl.ba-nang", "appearance": "highlight", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+
+    {"id": "seq.ba", "item": "word.ba", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.hoa", "item": "word.hoa", "appearance": "reveal", "note": "Shows the medial o between the initial consonant and the vowel.", "generate": {"parts": ["onset", "medial", "nucleus"], "finalWord": true}},
+    {"id": "seq.hoa-hong", "item": "word.hoa-hong", "appearance": "reveal", "generate": {"parts": ["onset", "rhyme"], "finalWord": true}},
+    {"id": "seq.qua", "item": "word.qua", "appearance": "reveal", "note": "qu is treated as one initial consonant.", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.nha", "item": "word.nha", "appearance": "reveal", "generate": {"parts": ["onset", "rhyme"], "finalWord": true}},
+    {"id": "seq.com", "item": "word.com", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}},
+    {"id": "seq.me", "item": "word.me", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.be", "item": "word.be", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.mua", "item": "word.mua", "appearance": "reveal", "note": "ưa is an open diphthong written with two letters.", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.troi", "item": "word.troi", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}},
+    {"id": "seq.nguoi", "item": "word.nguoi", "appearance": "reveal", "note": "ươ is a closed diphthong; the final i follows it.", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}},
+    {"id": "seq.troi-mua", "item": "word.troi-mua", "appearance": "reveal", "generate": {"parts": ["onset", "rhyme"], "finalWord": true}},
+    {"id": "seq.thuyen", "item": "word.thuyen", "appearance": "reveal", "generate": {"parts": ["onset", "medial", "nucleus", "coda"], "finalWord": true}},
+    {"id": "seq.khuya", "item": "word.khuya", "appearance": "reveal", "generate": {"parts": ["onset", "medial", "nucleus"], "finalWord": true}}
+  ]
+}

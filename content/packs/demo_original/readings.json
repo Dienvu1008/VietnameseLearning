@@ -1,0 +1,45 @@
+{
+  "readings": [
+    {
+      "id": "read.l1.short", "title": "Con cá", "kind": "sentence", "items": ["word.con-ca"],
+      "illustration": {"emoji": "🐟"},
+      "sentences": [{"id": "s1", "text": "Con cá."}]
+    },
+    {
+      "id": "read.l1", "title": "Bà và con cá", "kind": "passage", "items": ["word.con-ca", "word.ba"],
+      "illustration": {"emoji": "👵"},
+      "sentences": [
+        {"id": "s1", "text": "Bà có con cá."},
+        {"id": "s2", "text": "Cá to."}
+      ]
+    },
+    {
+      "id": "read.l2.short", "title": "Hoa", "kind": "sentence", "items": ["word.hoa"],
+      "illustration": {"emoji": "🌸"},
+      "sentences": [{"id": "s1", "text": "Bé có hoa."}]
+    },
+    {
+      "id": "read.l2", "title": "Hoa và quả", "kind": "passage", "items": ["word.hoa", "word.qua", "word.me", "word.be"],
+      "illustration": {"emoji": "🍎"},
+      "sentences": [
+        {"id": "s1", "text": "Mẹ có hoa."},
+        {"id": "s2", "text": "Bé có quả."},
+        {"id": "s3", "text": "Nhà có hoa, có quả."}
+      ]
+    },
+    {
+      "id": "read.l3.short", "title": "Trời mưa", "kind": "sentence", "items": ["word.troi-mua"],
+      "illustration": {"emoji": "🌧️"},
+      "sentences": [{"id": "s1", "text": "Trời mưa."}]
+    },
+    {
+      "id": "read.l3", "title": "Trời mưa to", "kind": "passage", "items": ["word.troi-mua", "word.nha", "word.ba", "word.be"],
+      "illustration": {"emoji": "🌧️"},
+      "sentences": [
+        {"id": "s1", "text": "Trời mưa to."},
+        {"id": "s2", "text": "Bà ở nhà."},
+        {"id": "s3", "text": "Bé ở nhà với bà."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "demo.original",
+  "version": "0.1.0",
+  "title": "Bộ nội dung mẫu (nguyên bản)",
+  "language": "vi",
+  "toneMarkStyle": "modern",
+  "curriculum": {
+    "series": "original-demo",
+    "edition": "development",
+    "grade": 1,
+    "official": false
+  },
+  "modes": ["preschool", "grade1"],
+  "license": {
+    "spdx": "CC0-1.0",
+    "holder": "Vietnamese Learning contributors",
+    "source": "original",
+    "redistributable": true,
+    "notes": "Original development content. It does not follow or represent any published textbook and has no human-recorded pronunciation yet."
+  },
+  "assets": [
+    {"id": "sfx.correct", "path": "audio/sfx_correct.wav", "kind": "audio", "mime": "audio/wav", "durationMs": 580, "sha256": "b736749dc3ebb24102edac5f11c651baa543e0666c3f44f44aef90d04dca8ca1"},
+    {"id": "sfx.try-again", "path": "audio/sfx_try_again.wav", "kind": "audio", "mime": "audio/wav", "durationMs": 460, "sha256": "05073c1e26d4aa565fecd6daee04a7e4e94b8bb665acf5789f95b160be1ffc91"},
+    {"id": "sfx.complete", "path": "audio/sfx_complete.wav", "kind": "audio", "mime": "audio/wav", "durationMs": 760, "sha256": "cfc2250295a0b30e6669fb3ca2c62e0ccfc49053c35a3c26b8e53edb0d3d9cfb"},
+    {"id": "sfx.tap", "path": "audio/sfx_tap.wav", "kind": "audio", "mime": "audio/wav", "durationMs": 80, "sha256": "f728d9a38575ad4ce6ec98c82dd4d2f464eebd072fc0ec6ea0c6efd3eb8b4ff0"}
+  ],
+  "sounds": {"correct": "sfx.correct", "tryAgain": "sfx.try-again", "complete": "sfx.complete", "tap": "sfx.tap"},
+  "files": {
+    "lexicon": "lexicon.json",
+    "sequences": ["sequences.json"],
+    "exercises": ["exercises.json"],
+    "readings": ["readings.json"],
+    "lessons": ["lessons/l01.json", "lessons/l02.json", "lessons/l03.json"]
+  }
+}

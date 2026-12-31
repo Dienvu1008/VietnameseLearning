@@ -1,0 +1,21 @@
+/// Learning domain: content packs, timelines, exercises, progress and reading.
+/// Pure Dart. Platform capabilities are declared in `ports.dart`.
+library;
+
+export 'src/content/content_models.dart';
+export 'src/content/content_pack.dart';
+export 'src/content/content_source.dart';
+export 'src/content/content_validator.dart';
+export 'src/content/json_node.dart';
+export 'src/content/mode_config.dart';
+export 'src/exercise/exercise_engine.dart';
+export 'src/exercise/ink.dart';
+export 'src/ports/ports.dart';
+export 'src/progress/events.dart';
+export 'src/progress/mastery.dart';
+export 'src/progress/progress_models.dart';
+export 'src/progress/progress_service.dart';
+export 'src/progress/repositories.dart';
+export 'src/reading/reading_assessment.dart';
+export 'src/timeline/timeline.dart';
+export 'src/timeline/timeline_controller.dart';

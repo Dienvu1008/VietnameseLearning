@@ -1,0 +1,19 @@
+# Risk register
+
+Likelihood and impact: L/M/H. Status: open, mitigated, accepted.
+
+| ID | Risk | L | I | Mitigation | Status |
+|---|---|---|---|---|---|
+| R-01 | **Educational methodology.** The syllable rules and the spelling sequences in the demo pack have not been reviewed by a Vietnamese literacy educator. The tone-mark convention (`hòa` or `hoà`) and the order of steps vary by textbook | H | H | Sequences are data with a `note` naming the approach. No sequence is presented as official. The rhyme inventory is permissive and corpus-tested. Educator review is a gate before any real pack is published | Open |
+| R-02 | **Textbook content and licensing.** The target textbook series and edition are not chosen. Textbook text, art and audio are copyrighted | H | H | Only original content is bundled (CC0). `curriculum.official` and license metadata are enforced by the validator. Procedure for adding an authorised pack is in docs/CONTENT_PACK_FORMAT.md | Open, owner decision |
+| R-03 | **No human-recorded audio.** Pronunciation audio is the core of a literacy app. None exists in the repository. TTS availability for `vi-VN` depends on the device | H | H | Audio is referenced from content metadata; recordings can be added without code changes. TTS is a labelled fallback and degrades silently to text if no voice exists. Validator reports missing audio and can require it | Open, owner decision |
+| R-04 | **Speech assessment limits.** Recognition accuracy for children's Vietnamese speech is unvalidated. A transcript says nothing reliable about pronunciation or tone | H | M | No recogniser is bundled. Results are labelled experimental and described as text comparison. Self-assessment path exists. Acoustic scoring is out of scope | Mitigated |
+| R-05 | **Mastery thresholds** are engineering estimates, not tuned on learner data | M | M | All values in `MasteryPolicy` (ADR-0008). Review with educators after pilot use | Open |
+| R-06 | **Handwriting recognition.** Free handwriting cannot be recognised automatically with the available tools | H | M | Tracing uses a geometry check against a guide (coverage, precision). Free writing is self-assessed and recorded as such. No claim of letter recognition | Mitigated |
+| R-07 | **Sketch integration.** Sketch is large, its device behaviour is unvalidated by its own reports, and it is a git dependency requiring a pinned commit | M | M | Isolated behind `InkSurface` (ADR-0006). A built-in canvas keeps exercises working. Status recorded in PROJECT_STATUS.md | Open |
+| R-08 | **Android not run on hardware.** No Android device or emulator is attached to the build machine | H | M | Android is build-verified only. Test plan for a device is in RELEASE_READINESS.md. Microphone, touch, stylus and performance are unverified until run | Open |
+| R-09 | **Child privacy and consent.** Voice recordings of children are sensitive. Store policies for children's apps are strict | M | H | Local-only storage, no network use, no analytics, deletion controls, docs/PRIVACY.md. Legal review required before store release | Open |
+| R-10 | **Plugin maintenance.** Audio, recording and TTS plugins differ across platforms and may change | M | M | Wrapped in ports; Dependabot; licence audit in Phase 06 | Open |
+| R-11 | **Unicode input differences.** IMEs on Windows and Android may emit decomposed sequences | M | M | Input is normalised to NFC before comparison. Tested | Mitigated |
+| R-12 | **Child usability not validated** with real children | H | M | Design follows common practice (large targets, no timers, no punishment). Usability testing is listed as next action for the owner | Open |
+| R-13 | **Fonts.** School handwriting fonts (single-storey a, joined strokes) are not bundled; default system fonts are used | M | L | Document. Add an OFL-licensed font later after review | Accepted |

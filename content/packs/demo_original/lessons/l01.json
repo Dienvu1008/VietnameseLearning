@@ -1,0 +1,23 @@
+{
+  "id": "lesson.01",
+  "order": 1,
+  "title": "Con cá",
+  "topic": {"id": "topic.animals", "title": "Con vật"},
+  "objectives": [
+    "Recognise and say the letters c and a.",
+    "See how the syllables con and cá are built.",
+    "Read and write the word con cá."
+  ],
+  "modes": {
+    "preschool": {
+      "learn": ["letter.c", "letter.a", "syl.ca-sac", "word.con-ca"],
+      "exercises": ["ex.l1.choice-fish", "ex.l1.match-pic", "ex.l1.missing-con", "ex.l1.trace-c"],
+      "readings": ["read.l1.short"]
+    },
+    "grade1": {
+      "learn": ["letter.c", "letter.a", "syl.ca", "syl.ca-sac", "syl.con", "word.con-ca"],
+      "exercises": ["ex.l1.choice-fish", "ex.l1.missing-con", "ex.l1.complete-word", "ex.l1.order", "ex.l1.type", "ex.l1.write-ca"],
+      "readings": ["read.l1"]
+    }
+  }
+}
