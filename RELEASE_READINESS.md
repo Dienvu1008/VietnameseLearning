@@ -1,6 +1,6 @@
 # Release readiness
 
-Version 0.1.0 (MVP). Verdict: **ready for owner review and sideloaded testing. Not ready for store publication.**
+Version 0.1.0 (MVP) plus the 0.2.x work (Phases 07 to 11). Verdict: **ready for owner review and sideloaded testing. Not ready for store publication.** The sections below the update note were written for the MVP and are kept for the record; where the update note disagrees, the update note is current.
 
 Levels: **I** implemented, **U** unit tested, **W** widget tested, **G** integration tested (real engine, SQLite and assets), **P** platform verified (built, started), **H** hardware verified (real device, microphone, stylus, speaker).
 
@@ -63,3 +63,26 @@ Levels: **I** implemented, **U** unit tested, **W** widget tested, **G** integra
 ## Before a store release
 
 Upload keystore and release signing; app icon and splash; store listing and privacy policy; legal review; authorised content and recordings; crash-free test on real devices; decision on the textbook series.
+
+## Update, 31 Dec 2026 (after Phases 07 to 11)
+
+What changed for readiness:
+
+- Android has now been installed and run on one emulator (API 34, x86_64): integration tests pass and the minified release APK starts. Still no physical device (R-08 stays open, narrowed).
+- Release engineering exists: signing config reading an untracked `key.properties`, R8, version check tool, `release.yml` (never run), `docs/RELEASE_ENGINEERING.md`. No upload key exists. The current release build is debug-signed and cannot be uploaded to Google Play.
+- The parent gate is the arithmetic question plus an optional PIN with lockout. Neither is authentication.
+- A missing Vietnamese device voice is now shown as "no sound yet" instead of being labelled a computer voice.
+- Curriculum alignment states exist. The demo pack is `educator_review_required`. No outcome or pack is `research_verified`, `educator_reviewed` or `approved`, because the official texts could not be read and no educator has reviewed anything.
+- Privacy documents exist as drafts and are not reviewed by a lawyer.
+- Windows has no installer and no MSIX. The zip is unsigned.
+
+Blockers before any store publication (owner actions):
+
+1. Upload keystore and signing secrets.
+2. Original app icon and splash.
+3. Legal review of the privacy policy and children's-data rules; host the policy.
+4. Educator review of curriculum outcomes and phonics rules; reading of the official texts.
+5. Human recordings with speaker consent, if the listing promises recorded voice.
+6. Tests on physical Android devices and a clean Windows machine; a usability test with children.
+7. A first dry run of `release.yml`.
+8. Enable branch protection on `main` requiring `ci-ok`.
