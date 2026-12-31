@@ -10,11 +10,13 @@
   ],
   "modes": {
     "preschool": {
+      "outcomes": ["pre.lang.name-familiar-things", "pre.lang.letter-recognition", "pre.lang.word-picture-match", "pre.lang.syllable-awareness", "pre.motor.trace-lines-curves", "pre.motor.trace-letters", "pre.lang.print-carries-meaning", "pre.lang.repeat-short-sentence"],
       "learn": ["letter.c", "letter.a", "syl.ca-sac", "word.con-ca"],
       "exercises": ["ex.l1.choice-fish", "ex.l1.match-pic", "ex.l1.missing-con", "ex.l1.trace-c"],
       "readings": ["read.l1.short"]
     },
     "grade1": {
+      "outcomes": ["g1.lang.letters-and-sounds", "g1.lang.syllable-structure", "g1.write.letters-syllables", "g1.write.copy-words", "g1.read.decode-syllables", "g1.read.sentences", "g1.lang.topic-vocabulary"],
       "learn": ["letter.c", "letter.a", "syl.ca", "syl.ca-sac", "syl.con", "word.con-ca"],
       "exercises": ["ex.l1.choice-fish", "ex.l1.missing-con", "ex.l1.complete-word", "ex.l1.order", "ex.l1.type", "ex.l1.write-ca"],
       "readings": ["read.l1"]

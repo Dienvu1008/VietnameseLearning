@@ -1,5 +1,6 @@
 import 'package:phonics_engine/phonics_engine.dart';
 
+import '../curriculum/curriculum_models.dart';
 import 'json_node.dart';
 
 /// Highest content schema this build can read.
@@ -350,6 +351,7 @@ class ExerciseDef {
     required this.itemIds,
     required this.prompt,
     this.difficulty = 1,
+    this.outcomes = const [],
     this.choices = const [],
     this.correctChoices = const [],
     this.pairs = const [],
@@ -374,6 +376,7 @@ class ExerciseDef {
       type: type,
       itemIds: n.strings('items'),
       difficulty: n.optInt('difficulty') ?? 1,
+      outcomes: n.strings('outcomes'),
       prompt: n.optChild('prompt') == null
           ? const Medium()
           : Medium.fromJson(n.child('prompt')),
@@ -414,6 +417,9 @@ class ExerciseDef {
   /// Lexicon items this exercise practises (the "skills" progress is tracked on).
   final List<String> itemIds;
   final int difficulty;
+
+  /// Curriculum outcome ids this exercise provides evidence for.
+  final List<String> outcomes;
   final Medium prompt;
 
   // multipleChoice
@@ -509,17 +515,22 @@ class ModeActivities {
     this.learnItems = const [],
     this.exercises = const [],
     this.readings = const [],
+    this.outcomes = const [],
   });
 
   factory ModeActivities.fromJson(JsonNode n) => ModeActivities(
         learnItems: n.strings('learn'),
         exercises: n.strings('exercises'),
         readings: n.strings('readings'),
+        outcomes: n.strings('outcomes'),
       );
 
   final List<String> learnItems;
   final List<String> exercises;
   final List<String> readings;
+
+  /// Curriculum outcome ids this lesson path addresses in this mode.
+  final List<String> outcomes;
 }
 
 class LessonDef {
@@ -589,6 +600,7 @@ class ContentPackManifest {
     required this.toneMarkStyle,
     required this.assets,
     this.sounds = const {},
+    this.alignment,
     required this.lexiconFile,
     required this.sequencesFiles,
     required this.exerciseFiles,
@@ -629,6 +641,9 @@ class ContentPackManifest {
       exerciseFiles: files.strings('exercises'),
       readingFiles: files.strings('readings'),
       lessonFiles: files.strings('lessons'),
+      alignment: n.optChild('alignment') == null
+          ? null
+          : PackAlignment.fromJson(n.child('alignment')),
     );
   }
 
@@ -650,4 +665,27 @@ class ContentPackManifest {
   final List<String> exerciseFiles;
   final List<String> readingFiles;
   final List<String> lessonFiles;
+
+  /// Link to a curriculum and the review state of this pack. Absent in older packs.
+  final PackAlignment? alignment;
+}
+
+/// How a pack relates to a curriculum. This is **not** curriculum.official:
+/// that says the rights holder authorised the content. Alignment says which
+/// outcomes the content targets and how far it has been reviewed.
+class PackAlignment {
+  const PackAlignment(
+      {required this.curriculumId,
+      required this.curriculumVersion,
+      required this.review});
+
+  factory PackAlignment.fromJson(JsonNode n) => PackAlignment(
+        curriculumId: n.string('curriculum'),
+        curriculumVersion: n.string('curriculumVersion'),
+        review: ReviewInfo.fromJson(n.child('review')),
+      );
+
+  final String curriculumId;
+  final String curriculumVersion;
+  final ReviewInfo review;
 }

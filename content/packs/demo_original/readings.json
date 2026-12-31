@@ -40,6 +40,20 @@
         {"id": "s2", "text": "Bà ở nhà."},
         {"id": "s3", "text": "Bé ở nhà với bà."}
       ]
+    },
+    {
+      "id": "read.l4.short", "title": "Bé có cam", "kind": "sentence", "items": ["word.be", "word.cam"],
+      "illustration": {"emoji": "🍊"},
+      "sentences": [{"id": "s1", "text": "Bé có cam."}]
+    },
+    {
+      "id": "read.l4", "title": "Bé, bà và quả cam", "kind": "passage", "items": ["word.be", "word.cam", "word.ba", "word.cua"],
+      "illustration": {"emoji": "🍊"},
+      "sentences": [
+        {"id": "s1", "text": "Bé có cam."},
+        {"id": "s2", "text": "Bà có cua."},
+        {"id": "s3", "text": "Bò có kẹo."}
+      ]
     }
   ]
 }

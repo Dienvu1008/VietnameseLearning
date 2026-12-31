@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "template.pack",
+  "version": "0.1.0",
+  "title": "Template pack (copy me)",
+  "language": "vi",
+  "toneMarkStyle": "modern",
+  "curriculum": {"series": "template", "edition": "none", "grade": 0, "official": false},
+  "modes": ["preschool"],
+  "license": {"spdx": "CC0-1.0", "holder": "Your name", "source": "original", "redistributable": true},
+  "alignment": {"curriculum": "vn.literacy.app", "curriculumVersion": "0.1.0", "review": {"status": "educator_review_required", "history": []}},
+  "assets": [],
+  "files": {"lexicon": "lexicon.json", "sequences": ["sequences.json"], "exercises": ["exercises.json"], "readings": ["readings.json"], "lessons": ["lessons/l01.json"]}
+}

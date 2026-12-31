@@ -29,6 +29,12 @@
     {"id": "word.nguoi", "kind": "word", "text": "người", "illustration": {"emoji": "🧑"}, "meaning": "person", "sequence": "seq.nguoi"},
     {"id": "word.troi-mua", "kind": "phrase", "text": "trời mưa", "illustration": {"emoji": "🌧️"}, "meaning": "it is raining", "sequence": "seq.troi-mua"},
     {"id": "word.thuyen", "kind": "word", "text": "thuyền", "illustration": {"emoji": "⛵"}, "meaning": "boat", "sequence": "seq.thuyen"},
-    {"id": "word.khuya", "kind": "word", "text": "khuya", "illustration": {"emoji": "🌙"}, "meaning": "late at night", "sequence": "seq.khuya"}
+    {"id": "word.khuya", "kind": "word", "text": "khuya", "illustration": {"emoji": "🌙"}, "meaning": "late at night", "sequence": "seq.khuya"},
+    {"id": "letter.b", "kind": "letter", "text": "b"},
+    {"id": "word.cua", "kind": "word", "text": "cua", "illustration": {"emoji": "🦀"}, "meaning": "crab", "sequence": "seq.cua"},
+    {"id": "word.cam", "kind": "word", "text": "cam", "illustration": {"emoji": "🍊"}, "meaning": "orange", "sequence": "seq.cam"},
+    {"id": "word.bo", "kind": "word", "text": "bò", "illustration": {"emoji": "🐄"}, "meaning": "cow", "sequence": "seq.bo"},
+    {"id": "word.bong", "kind": "word", "text": "bóng", "illustration": {"emoji": "⚽"}, "meaning": "ball", "sequence": "seq.bong"},
+    {"id": "word.keo", "kind": "word", "text": "kẹo", "illustration": {"emoji": "🍬"}, "meaning": "candy", "sequence": "seq.keo"}
   ]
 }

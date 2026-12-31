@@ -1,0 +1,4 @@
+{"sequences": [
+  {"id": "seq.ba", "item": "word.ba", "appearance": "reveal", "note": "Initial consonant, then vowel, then the whole word.", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+  {"id": "seq.bo", "item": "word.bo", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}}
+]}

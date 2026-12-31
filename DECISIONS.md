@@ -13,3 +13,7 @@ Architecture decision records live in [docs/adr](docs/adr). Each record states c
 | [0007](docs/adr/0007-speech-and-recording.md) | Optional speech provider; text comparison is not pronunciation scoring | Accepted |
 | [0008](docs/adr/0008-mastery-model.md) | Attempt-based mastery, lesson completion kept separate | Accepted |
 | [0009](docs/adr/0009-audio-and-platform-plugins.md) | Plugin choices for audio, recording and TTS | Accepted |
+| [0010](docs/adr/0010-curriculum-first-architecture.md) | Curriculum-first architecture | Accepted |
+| [0011](docs/adr/0011-alignment-and-review-status.md) | Alignment and review status are separate from official | Accepted |
+| [0012](docs/adr/0012-orthographic-policy-and-suitability.md) | Orthographic policy and teaching-suitability flags | Accepted, awaiting educator |
+| [0013](docs/adr/0013-parent-pin.md) | Optional local parent PIN | Accepted |

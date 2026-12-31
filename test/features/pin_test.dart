@@ -37,6 +37,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(byKey('pin-set'));
+    await tester.pumpAndSettle();
     expect(find.text(S.pinNone), findsOneWidget);
 
     await tester.tap(byKey('pin-set'));
@@ -107,6 +109,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(byKey('pin-remove'));
+    await tester.pumpAndSettle();
     await tester.tap(byKey('pin-remove'));
     await tester.pumpAndSettle();
     expect(find.text(S.pinNone), findsOneWidget);

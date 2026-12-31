@@ -408,6 +408,11 @@ class _DashboardState extends State<_Dashboard> {
             Text(S.contentTitle, style: theme.textTheme.titleLarge),
             Text('${pack.manifest.title} ${pack.version}'),
             if (!pack.manifest.curriculum.official) const Text(S.contentDemo),
+            if (!_isReviewed(pack))
+              const Text(
+                S.contentUnreviewed,
+                key: ValueKey('content-unreviewed'),
+              ),
             const Text(S.assessmentNote),
             const SizedBox(height: 12),
             Align(
@@ -478,4 +483,10 @@ class _LessonRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// True only when a named educator has reviewed the pack (see ReviewStatus).
+bool _isReviewed(ContentPack pack) {
+  final s = pack.manifest.alignment?.review.status;
+  return s == ReviewStatus.educatorReviewed || s == ReviewStatus.approved;
 }

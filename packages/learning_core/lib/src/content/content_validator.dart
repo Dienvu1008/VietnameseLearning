@@ -6,6 +6,8 @@ import 'package:phonics_engine/phonics_engine.dart';
 import '../timeline/timeline.dart';
 import 'content_models.dart';
 import 'content_pack.dart';
+import '../curriculum/curriculum_models.dart';
+import '../curriculum/curriculum_validator.dart';
 import 'content_source.dart';
 import 'json_node.dart';
 
@@ -81,7 +83,8 @@ final RegExp _sha256 = RegExp(r'^[0-9a-f]{64}$');
 
 /// Validates a pack without running the app. Used by the CLI and in CI.
 Future<ValidationReport> validatePack(ContentSource source,
-    {ValidatorOptions options = const ValidatorOptions()}) async {
+    {ValidatorOptions options = const ValidatorOptions(),
+    Curriculum? curriculum}) async {
   final issues = <ValidationIssue>[];
   void err(String code, String msg, {String? where}) =>
       issues.add(ValidationIssue(Severity.error, code, msg, where: where));
@@ -278,6 +281,27 @@ Future<ValidationReport> validatePack(ContentSource source,
             where: where);
       }
     }
+  }
+
+  // Which items depend on teaching choices an educator must confirm.
+  final byRule = <String, List<String>>{};
+  for (final item in pack.items.values) {
+    if (item.kind == ItemKind.letter) continue;
+    final w = parseWord(item.text).word;
+    if (w == null) continue;
+    for (final s in w.syllables) {
+      for (final n in suitabilityNotes(s)) {
+        final list = byRule.putIfAbsent(n.pointId, () => []);
+        if (!list.contains(item.id)) list.add(item.id);
+      }
+    }
+  }
+  if (byRule.isNotEmpty) {
+    final summary = [
+      for (final e in byRule.entries) '${e.key} (${e.value.length})'
+    ].join(', ');
+    warn('pedagogy.review',
+        'Items depend on teaching rules that need educator confirmation: $summary. See phonics_engine reviewPoints and PHONICS_EDUCATIONAL_REVIEW.md.');
   }
 
   bool itemOk(String id, String where) {
@@ -600,6 +624,8 @@ Future<ValidationReport> validatePack(ContentSource source,
   for (final a in m.assets.where((a) => !referencedAssets.contains(a.id))) {
     warn('asset.unused', 'Asset is not referenced.', where: 'asset ${a.id}');
   }
+
+  validateAlignment(pack, curriculum, issues.add);
 
   return ValidationReport(issues, packId: m.id, packVersion: m.version);
 }

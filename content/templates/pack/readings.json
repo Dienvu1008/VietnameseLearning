@@ -1,0 +1,3 @@
+{"readings": [
+  {"id": "read.one", "title": "Ba bò", "kind": "sentence", "items": ["word.ba", "word.bo"], "sentences": [{"id": "s1", "text": "Ba bò."}]}
+]}

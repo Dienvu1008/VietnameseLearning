@@ -39,6 +39,11 @@
     {"id": "seq.nguoi", "item": "word.nguoi", "appearance": "reveal", "note": "ươ is a closed diphthong; the final i follows it.", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}},
     {"id": "seq.troi-mua", "item": "word.troi-mua", "appearance": "reveal", "generate": {"parts": ["onset", "rhyme"], "finalWord": true}},
     {"id": "seq.thuyen", "item": "word.thuyen", "appearance": "reveal", "generate": {"parts": ["onset", "medial", "nucleus", "coda"], "finalWord": true}},
-    {"id": "seq.khuya", "item": "word.khuya", "appearance": "reveal", "generate": {"parts": ["onset", "medial", "nucleus"], "finalWord": true}}
+    {"id": "seq.khuya", "item": "word.khuya", "appearance": "reveal", "generate": {"parts": ["onset", "medial", "nucleus"], "finalWord": true}},
+    {"id": "seq.cua", "item": "word.cua", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.cam", "item": "word.cam", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}},
+    {"id": "seq.bo", "item": "word.bo", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus"], "finalWord": true}},
+    {"id": "seq.bong", "item": "word.bong", "appearance": "reveal", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}},
+    {"id": "seq.keo", "item": "word.keo", "appearance": "reveal", "note": "k is the spelling of this sound before e, ê, i.", "generate": {"parts": ["onset", "nucleus", "coda"], "finalWord": true}}
   ]
 }

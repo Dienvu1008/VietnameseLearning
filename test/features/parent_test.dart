@@ -66,7 +66,12 @@ void main() {
     }
     await h.pumpApp(tester);
     await passGate(tester);
-    expect(find.text('${S.lessonsDone}: 1 / 3'), findsOneWidget);
+    expect(
+      find.text(
+        '${S.lessonsDone}: 1 / ${pack.lessonsFor(LearningMode.grade1).length}',
+      ),
+      findsOneWidget,
+    );
     expect(
       tester
           .widget<Text>(
@@ -203,6 +208,11 @@ void main() {
     );
     expect(find.text(S.privacyBody), findsOneWidget);
     expect(find.text(S.contentDemo), findsOneWidget);
+    expect(
+      find.text(S.contentUnreviewed),
+      findsOneWidget,
+      reason: 'draft content must say it is a draft',
+    );
     expect(find.text(S.assessmentNote), findsOneWidget);
   });
 }

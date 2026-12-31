@@ -1,0 +1,6 @@
+{
+  "id": "lesson.01", "order": 1, "title": "First lesson",
+  "topic": {"id": "topic.example", "title": "Example"},
+  "objectives": ["Say what this lesson teaches."],
+  "modes": {"preschool": {"outcomes": ["pre.lang.word-picture-match"], "learn": ["word.ba", "word.bo"], "exercises": ["ex.choice"], "readings": ["read.one"]}}
+}

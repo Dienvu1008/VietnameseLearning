@@ -1,13 +1,13 @@
 {
   "exercises": [
     {
-      "id": "ex.l1.choice-fish", "type": "multipleChoice", "items": ["word.con-ca"], "difficulty": 1,
+      "id": "ex.l1.choice-fish", "outcomes": ["pre.lang.word-picture-match"], "type": "multipleChoice", "items": ["word.con-ca"], "difficulty": 1,
       "prompt": {"text": "Chọn chữ cho hình này", "illustration": {"emoji": "🐟"}},
       "choices": [{"id": "a", "text": "con cá"}, {"id": "b", "text": "nhà"}, {"id": "c", "text": "hoa"}],
       "correct": ["a"]
     },
     {
-      "id": "ex.l1.match-pic", "type": "matching", "items": ["word.con-ca", "word.hoa", "word.nha"], "difficulty": 1,
+      "id": "ex.l1.match-pic", "outcomes": ["pre.lang.word-picture-match","g1.lang.topic-vocabulary"], "type": "matching", "items": ["word.con-ca", "word.hoa", "word.nha"], "difficulty": 1,
       "prompt": {"text": "Nối hình với chữ"},
       "pairs": [
         {"left": {"illustration": {"emoji": "🐟"}}, "right": {"text": "con cá"}},
@@ -16,51 +16,51 @@
       ]
     },
     {
-      "id": "ex.l1.missing-con", "type": "missingLetter", "items": ["syl.con", "letter.o"], "difficulty": 1,
+      "id": "ex.l1.missing-con", "outcomes": ["g1.lang.letters-and-sounds"], "type": "missingLetter", "items": ["syl.con", "letter.o"], "difficulty": 1,
       "prompt": {"text": "Điền chữ còn thiếu"},
       "text": "con", "blank": {"start": 1, "end": 2},
       "choices": [{"id": "a", "text": "o"}, {"id": "b", "text": "a"}, {"id": "c", "text": "u"}]
     },
     {
-      "id": "ex.l1.complete-word", "type": "wordCompletion", "items": ["word.con-ca", "syl.ca-sac"], "difficulty": 2,
+      "id": "ex.l1.complete-word", "outcomes": ["g1.read.decode-syllables"], "type": "wordCompletion", "items": ["word.con-ca", "syl.ca-sac"], "difficulty": 2,
       "prompt": {"text": "Điền tiếng còn thiếu", "illustration": {"emoji": "🐟"}},
       "text": "con cá", "blank": {"start": 4, "end": 6},
       "choices": [{"id": "a", "text": "cá"}, {"id": "b", "text": "nhà"}, {"id": "c", "text": "hoa"}]
     },
     {
-      "id": "ex.l1.order", "type": "ordering", "items": ["word.con-ca"], "difficulty": 2,
+      "id": "ex.l1.order", "outcomes": ["g1.lang.syllable-structure"], "type": "ordering", "items": ["word.con-ca"], "difficulty": 2,
       "prompt": {"text": "Xếp thành từ", "illustration": {"emoji": "🐟"}},
       "pieces": ["con", "cá"]
     },
     {
-      "id": "ex.l1.type", "type": "typing", "items": ["word.con-ca"], "difficulty": 3,
+      "id": "ex.l1.type", "outcomes": ["g1.write.copy-words"], "type": "typing", "items": ["word.con-ca"], "difficulty": 3,
       "prompt": {"text": "Gõ từ này", "illustration": {"emoji": "🐟"}},
       "expected": "con cá"
     },
     {
-      "id": "ex.l1.trace-c", "type": "handwriting", "items": ["letter.c"], "difficulty": 1, "writing": "trace",
+      "id": "ex.l1.trace-c", "outcomes": ["pre.motor.trace-letters","pre.motor.trace-lines-curves"], "type": "handwriting", "items": ["letter.c"], "difficulty": 1, "writing": "trace",
       "prompt": {"text": "Tô theo chữ c"}, "expected": "c",
       "guide": [[[0.712,0.288],[0.615,0.223],[0.5,0.2],[0.385,0.223],[0.288,0.288],[0.223,0.385],[0.2,0.5],[0.223,0.615],[0.288,0.712],[0.385,0.777],[0.5,0.8],[0.615,0.777],[0.712,0.712]]]
     },
     {
-      "id": "ex.l1.write-ca", "type": "handwriting", "items": ["syl.ca-sac"], "difficulty": 3, "writing": "free",
+      "id": "ex.l1.write-ca", "outcomes": ["g1.write.letters-syllables"], "type": "handwriting", "items": ["syl.ca-sac"], "difficulty": 3, "writing": "free",
       "prompt": {"text": "Viết chữ cá"}, "expected": "cá"
     },
 
     {
-      "id": "ex.l2.choice-flower", "type": "multipleChoice", "items": ["word.hoa"], "difficulty": 1,
+      "id": "ex.l2.choice-flower", "outcomes": ["pre.lang.word-picture-match"], "type": "multipleChoice", "items": ["word.hoa"], "difficulty": 1,
       "prompt": {"text": "Chọn chữ cho hình này", "illustration": {"emoji": "🌸"}},
       "choices": [{"id": "a", "text": "quả"}, {"id": "b", "text": "hoa"}, {"id": "c", "text": "bà"}],
       "correct": ["b"]
     },
     {
-      "id": "ex.l2.choice-fruit", "type": "multipleChoice", "items": ["word.qua"], "difficulty": 1,
+      "id": "ex.l2.choice-fruit", "outcomes": ["pre.lang.word-picture-match"], "type": "multipleChoice", "items": ["word.qua"], "difficulty": 1,
       "prompt": {"text": "Chọn chữ cho hình này", "illustration": {"emoji": "🍎"}},
       "choices": [{"id": "a", "text": "quả"}, {"id": "b", "text": "hoa"}, {"id": "c", "text": "nhà"}, {"id": "d", "text": "cơm"}],
       "correct": ["a"]
     },
     {
-      "id": "ex.l2.match-words", "type": "matching", "items": ["word.hoa", "word.qua", "word.nha", "word.com"], "difficulty": 2,
+      "id": "ex.l2.match-words", "outcomes": ["g1.lang.topic-vocabulary"], "type": "matching", "items": ["word.hoa", "word.qua", "word.nha", "word.com"], "difficulty": 2,
       "prompt": {"text": "Nối hình với chữ"},
       "pairs": [
         {"left": {"illustration": {"emoji": "🌸"}}, "right": {"text": "hoa"}},
@@ -70,57 +70,57 @@
       ]
     },
     {
-      "id": "ex.l2.missing-hoa", "type": "missingLetter", "items": ["word.hoa", "letter.o"], "difficulty": 2,
+      "id": "ex.l2.missing-hoa", "outcomes": ["g1.lang.syllable-structure"], "type": "missingLetter", "items": ["word.hoa", "letter.o"], "difficulty": 2,
       "prompt": {"text": "Điền chữ còn thiếu", "illustration": {"emoji": "🌸"}},
       "text": "hoa", "blank": {"start": 1, "end": 2},
       "choices": [{"id": "a", "text": "u"}, {"id": "b", "text": "o"}, {"id": "c", "text": "e"}]
     },
     {
-      "id": "ex.l2.missing-qua", "type": "missingLetter", "items": ["word.qua", "letter.qu"], "difficulty": 2,
+      "id": "ex.l2.missing-qua", "outcomes": ["g1.lang.letters-and-sounds","g1.lang.spelling-conventions"], "type": "missingLetter", "items": ["word.qua", "letter.qu"], "difficulty": 2,
       "prompt": {"text": "Điền chữ còn thiếu", "illustration": {"emoji": "🍎"}},
       "text": "quả", "blank": {"start": 0, "end": 2},
       "choices": [{"id": "a", "text": "c"}, {"id": "b", "text": "qu"}, {"id": "c", "text": "ng"}]
     },
     {
-      "id": "ex.l2.order", "type": "ordering", "items": ["word.hoa-hong"], "difficulty": 2,
+      "id": "ex.l2.order", "outcomes": ["g1.lang.syllable-structure"], "type": "ordering", "items": ["word.hoa-hong"], "difficulty": 2,
       "prompt": {"text": "Xếp thành từ", "illustration": {"emoji": "🌹"}},
       "pieces": ["hoa", "hồng"]
     },
     {
-      "id": "ex.l2.type-qua", "type": "typing", "items": ["word.qua"], "difficulty": 3,
+      "id": "ex.l2.type-qua", "outcomes": ["g1.write.copy-words"], "type": "typing", "items": ["word.qua"], "difficulty": 3,
       "prompt": {"text": "Gõ từ này", "illustration": {"emoji": "🍎"}},
       "expected": "quả"
     },
     {
-      "id": "ex.l2.trace-o", "type": "handwriting", "items": ["letter.o"], "difficulty": 1, "writing": "trace",
+      "id": "ex.l2.trace-o", "outcomes": ["pre.motor.trace-letters"], "type": "handwriting", "items": ["letter.o"], "difficulty": 1, "writing": "trace",
       "prompt": {"text": "Tô theo chữ o"}, "expected": "o",
       "guide": [[[0.5,0.2],[0.35,0.24],[0.24,0.35],[0.2,0.5],[0.24,0.65],[0.35,0.76],[0.5,0.8],[0.65,0.76],[0.76,0.65],[0.8,0.5],[0.76,0.35],[0.65,0.24],[0.5,0.2]]]
     },
     {
-      "id": "ex.l2.write-hoa", "type": "handwriting", "items": ["word.hoa"], "difficulty": 3, "writing": "free",
+      "id": "ex.l2.write-hoa", "outcomes": ["g1.write.letters-syllables"], "type": "handwriting", "items": ["word.hoa"], "difficulty": 3, "writing": "free",
       "prompt": {"text": "Viết chữ hoa", "illustration": {"emoji": "🌸"}}, "expected": "hoa"
     },
 
     {
-      "id": "ex.l3.choice-rain", "type": "multipleChoice", "items": ["word.mua"], "difficulty": 1,
+      "id": "ex.l3.choice-rain", "outcomes": ["pre.lang.word-picture-match"], "type": "multipleChoice", "items": ["word.mua"], "difficulty": 1,
       "prompt": {"text": "Chọn chữ cho hình này", "illustration": {"emoji": "🌧️"}},
       "choices": [{"id": "a", "text": "mưa"}, {"id": "b", "text": "hoa"}, {"id": "c", "text": "nhà"}],
       "correct": ["a"]
     },
     {
-      "id": "ex.l3.tone-huyen", "type": "multipleChoice", "items": ["syl.ba-huyen"], "difficulty": 2,
+      "id": "ex.l3.tone-huyen", "outcomes": ["g1.lang.tones"], "type": "multipleChoice", "items": ["syl.ba-huyen"], "difficulty": 2,
       "prompt": {"text": "Chọn tiếng có dấu huyền"},
       "choices": [{"id": "a", "text": "ba"}, {"id": "b", "text": "bá"}, {"id": "c", "text": "bà"}],
       "correct": ["c"]
     },
     {
-      "id": "ex.l3.tone-sac", "type": "multipleChoice", "items": ["syl.ba-sac"], "difficulty": 2,
+      "id": "ex.l3.tone-sac", "outcomes": ["g1.lang.tones"], "type": "multipleChoice", "items": ["syl.ba-sac"], "difficulty": 2,
       "prompt": {"text": "Chọn tiếng có dấu sắc"},
       "choices": [{"id": "a", "text": "bà"}, {"id": "b", "text": "bá"}, {"id": "c", "text": "bạ"}],
       "correct": ["b"]
     },
     {
-      "id": "ex.l3.tones-match-3", "type": "matching", "items": ["syl.ba", "syl.ba-huyen", "syl.ba-sac"], "difficulty": 2,
+      "id": "ex.l3.tones-match-3", "outcomes": ["g1.lang.tones"], "type": "matching", "items": ["syl.ba", "syl.ba-huyen", "syl.ba-sac"], "difficulty": 2,
       "prompt": {"text": "Nối tiếng với dấu thanh"},
       "pairs": [
         {"left": {"text": "ba"}, "right": {"text": "không dấu"}},
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "id": "ex.l3.tones-match-6", "type": "matching", "items": ["syl.ba", "syl.ba-huyen", "syl.ba-sac", "syl.ba-hoi", "syl.ba-nga", "syl.ba-nang"], "difficulty": 4,
+      "id": "ex.l3.tones-match-6", "outcomes": ["g1.lang.tones"], "type": "matching", "items": ["syl.ba", "syl.ba-huyen", "syl.ba-sac", "syl.ba-hoi", "syl.ba-nga", "syl.ba-nang"], "difficulty": 4,
       "prompt": {"text": "Nối tiếng với dấu thanh"},
       "pairs": [
         {"left": {"text": "ba"}, "right": {"text": "không dấu"}},
@@ -141,24 +141,78 @@
       ]
     },
     {
-      "id": "ex.l3.complete-troi", "type": "wordCompletion", "items": ["word.troi-mua", "word.mua"], "difficulty": 2,
+      "id": "ex.l3.complete-troi", "outcomes": ["g1.read.decode-syllables"], "type": "wordCompletion", "items": ["word.troi-mua", "word.mua"], "difficulty": 2,
       "prompt": {"text": "Điền tiếng còn thiếu", "illustration": {"emoji": "🌧️"}},
       "text": "trời mưa", "blank": {"start": 5, "end": 8},
       "choices": [{"id": "a", "text": "hoa"}, {"id": "b", "text": "mưa"}, {"id": "c", "text": "nhà"}]
     },
     {
-      "id": "ex.l3.order", "type": "ordering", "items": ["word.troi-mua"], "difficulty": 2,
+      "id": "ex.l3.order", "outcomes": ["g1.read.sentences"], "type": "ordering", "items": ["word.troi-mua"], "difficulty": 2,
       "prompt": {"text": "Xếp thành từ", "illustration": {"emoji": "🌧️"}},
       "pieces": ["trời", "mưa"]
     },
     {
-      "id": "ex.l3.type-nguoi", "type": "typing", "items": ["word.nguoi"], "difficulty": 4,
+      "id": "ex.l3.type-nguoi", "outcomes": ["g1.write.copy-words"], "type": "typing", "items": ["word.nguoi"], "difficulty": 4,
       "prompt": {"text": "Gõ từ này", "illustration": {"emoji": "🧑"}},
       "expected": "người"
     },
     {
-      "id": "ex.l3.write-mua", "type": "handwriting", "items": ["word.mua"], "difficulty": 3, "writing": "free",
+      "id": "ex.l3.write-mua", "outcomes": ["g1.write.letters-syllables"], "type": "handwriting", "items": ["word.mua"], "difficulty": 3, "writing": "free",
       "prompt": {"text": "Viết chữ mưa", "illustration": {"emoji": "🌧️"}}, "expected": "mưa"
+    },
+    {
+      "id": "ex.l4.same-start-c", "type": "multipleChoice", "items": ["syl.ca-sac", "word.cua"], "difficulty": 1,
+      "outcomes": ["pre.lang.initial-sound"],
+      "prompt": {"text": "Tiếng nào bắt đầu giống cá?", "illustration": {"emoji": "🐟"}},
+      "choices": [{"id": "a", "text": "bóng"}, {"id": "b", "text": "cua"}, {"id": "c", "text": "bò"}],
+      "correct": ["b"]
+    },
+    {
+      "id": "ex.l4.same-start-b", "type": "multipleChoice", "items": ["word.ba", "word.bo"], "difficulty": 1,
+      "outcomes": ["pre.lang.initial-sound"],
+      "prompt": {"text": "Tiếng nào bắt đầu giống bà?", "illustration": {"emoji": "👵"}},
+      "choices": [{"id": "a", "text": "cam"}, {"id": "b", "text": "cua"}, {"id": "c", "text": "bò"}],
+      "correct": ["c"]
+    },
+    {
+      "id": "ex.l4.pic-word-cam", "type": "multipleChoice", "items": ["word.cam"], "difficulty": 1,
+      "outcomes": ["pre.lang.word-picture-match", "pre.lang.name-familiar-things"],
+      "prompt": {"text": "Chọn chữ cho hình này", "illustration": {"emoji": "🍊"}},
+      "choices": [{"id": "a", "text": "bò"}, {"id": "b", "text": "cam"}, {"id": "c", "text": "bóng"}],
+      "correct": ["b"]
+    },
+    {
+      "id": "ex.l4.first-letter-cua", "type": "missingLetter", "items": ["word.cua", "letter.c"], "difficulty": 2,
+      "outcomes": ["pre.lang.letter-recognition", "g1.lang.letters-and-sounds"],
+      "prompt": {"text": "Điền chữ còn thiếu", "illustration": {"emoji": "🦀"}},
+      "text": "cua", "blank": {"start": 0, "end": 1},
+      "choices": [{"id": "a", "text": "b"}, {"id": "b", "text": "c"}, {"id": "c", "text": "o"}]
+    },
+    {
+      "id": "ex.l4.first-letter-bo", "type": "missingLetter", "items": ["word.bo", "letter.b"], "difficulty": 2,
+      "outcomes": ["g1.lang.letters-and-sounds"],
+      "prompt": {"text": "Điền chữ còn thiếu", "illustration": {"emoji": "🐄"}},
+      "text": "bò", "blank": {"start": 0, "end": 1},
+      "choices": [{"id": "a", "text": "b"}, {"id": "b", "text": "c"}, {"id": "c", "text": "o"}]
+    },
+    {
+      "id": "ex.l4.spell-keo", "type": "missingLetter", "items": ["word.keo"], "difficulty": 3,
+      "outcomes": ["g1.lang.spelling-conventions"],
+      "prompt": {"text": "Điền chữ còn thiếu", "illustration": {"emoji": "🍬"}},
+      "text": "kẹo", "blank": {"start": 0, "end": 1},
+      "choices": [{"id": "a", "text": "c"}, {"id": "b", "text": "k"}, {"id": "c", "text": "q"}]
+    },
+    {
+      "id": "ex.l4.order-sentence", "type": "ordering", "items": ["word.be", "word.cam"], "difficulty": 3,
+      "outcomes": ["g1.read.sentences", "g1.write.copy-words"],
+      "prompt": {"text": "Xếp thành câu", "illustration": {"emoji": "👶"}},
+      "pieces": ["bé", "có", "cam"]
+    },
+    {
+      "id": "ex.l4.type-bong", "type": "typing", "items": ["word.bong"], "difficulty": 3,
+      "outcomes": ["g1.write.copy-words", "g1.lang.tones"],
+      "prompt": {"text": "Gõ từ này", "illustration": {"emoji": "⚽"}},
+      "expected": "bóng"
     }
   ]
 }

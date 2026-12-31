@@ -172,6 +172,8 @@ abstract final class S {
   static const contentTitle = 'Nội dung';
   static const contentDemo =
       'Bộ nội dung mẫu tự biên soạn, chưa theo sách giáo khoa nào và chưa có giọng đọc thật.';
+  static const contentUnreviewed =
+      'Đây là bản nháp: chưa có giáo viên dạy tiếng Việt xem lại nội dung này.';
   static const assessmentNote = 'Phần đọc chỉ so sánh chữ, không chấm phát âm.';
   static const attempts = 'lượt làm';
   static const accuracy = 'đúng';

@@ -19,10 +19,10 @@ void main() {
     test('loads and has the expected shape', () async {
       final pack = await loadDemo();
       expect(pack.id, 'demo.original');
-      expect(pack.lessons.map((l) => l.order), [1, 2, 3]);
+      expect(pack.lessons.map((l) => l.order), [1, 2, 3, 4]);
       expect(pack.manifest.curriculum.official, isFalse);
-      expect(pack.lessonsFor(LearningMode.preschool), hasLength(3));
-      expect(pack.lessonsFor(LearningMode.grade1), hasLength(3));
+      expect(pack.lessonsFor(LearningMode.preschool), hasLength(4));
+      expect(pack.lessonsFor(LearningMode.grade1), hasLength(4));
       expect(pack.manifest.sounds.keys,
           containsAll(['correct', 'tryAgain', 'complete', 'tap']));
     });

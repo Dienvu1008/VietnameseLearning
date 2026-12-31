@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "vn.literacy.app",
+  "version": "0.1.0",
+  "title": "Early Vietnamese literacy: preschool to Grade 1 (project working objectives)",
+  "review": {"status": "educator_review_required", "history": []},
+  "stages": [
+    {"id": "preschool", "title": "Preschool (older group, preparing for Grade 1)", "ageBand": "about 5-6 years", "modes": ["preschool"]},
+    {"id": "primary.grade1", "title": "Primary school, Grade 1", "ageBand": "about 6-7 years", "modes": ["grade1"]}
+  ],
+  "sources": [
+    {
+      "id": "src.moet.ctgdmn-2021",
+      "title": "Chương trình Giáo dục mầm non (consolidated text)",
+      "authority": "Bộ Giáo dục và Đào tạo (Ministry of Education and Training)",
+      "number": "01/VBHN-BGDĐT",
+      "date": "2021-04-13",
+      "researchedOn": "2026-12-31",
+      "retrieval": "secondary_only",
+      "interpretation": "The preschool programme is organised in developmental domains, among them language development (listening, speaking, and getting familiar with reading and writing) and physical development (including fine motor skills). This project uses that structure to organise preschool outcomes. The wording of every outcome below is the project's own working objective, not a quotation of the programme.",
+      "notes": "Number and date were confirmed from citations in Vietnamese Journal of Educational Sciences articles (vjes.vnies.edu.vn). The text of the programme could not be retrieved in this environment. Verify the domain structure and the age-group objectives against the primary text."
+    },
+    {
+      "id": "src.moet.32-2018.ngu-van",
+      "title": "Chương trình giáo dục phổ thông môn Ngữ văn (attached to Circular 32/2018)",
+      "authority": "Bộ Giáo dục và Đào tạo (Ministry of Education and Training)",
+      "number": "32/2018/TT-BGDĐT",
+      "date": "2018-12-26",
+      "amendedBy": ["src.moet.17-2025.amend"],
+      "researchedOn": "2026-12-31",
+      "retrieval": "identified_text_not_retrieved",
+      "interpretation": "In primary school the programme describes required outcomes under reading, writing, and speaking and listening, supported by knowledge of the Vietnamese language. This project uses those skill areas as strands for Grade 1. The outcome statements below are working objectives written for this app and have not been compared line by line with the Grade 1 requirements.",
+      "notes": "The issuing date was confirmed from the title of the amending document on chinhphu.vn. Grade 1 reading speed, dictation length and similar quantities exist in the programme but are deliberately NOT encoded here until read from the primary text. The Grade 1 Vietnamese programme is under review by the Ministry (news, December 2026), so recheck the current version before relying on this file."
+    },
+    {
+      "id": "src.moet.17-2025.amend",
+      "title": "Circular amending parts of the General Education Curriculum issued with Circular 32/2018/TT-BGDĐT",
+      "authority": "Bộ Giáo dục và Đào tạo (Ministry of Education and Training)",
+      "number": "17/2025/TT-BGDĐT",
+      "url": "https://chinhphu.vn/?docid=215347&pageid=27160",
+      "researchedOn": "2026-12-31",
+      "retrieval": "identified_text_not_retrieved",
+      "interpretation": "Amends Circular 32/2018. Which amendments, if any, concern Grade 1 Vietnamese was not determined.",
+      "notes": "The page exists and was found by search; its text could not be extracted. Issue date not recorded."
+    }
+  ],
+  "domains": [
+    {"id": "pre.language", "stage": "preschool", "title": "Language development"},
+    {"id": "pre.physical", "stage": "preschool", "title": "Physical development (fine motor)"},
+    {"id": "g1.language", "stage": "primary.grade1", "title": "Knowledge of the Vietnamese language"},
+    {"id": "g1.reading", "stage": "primary.grade1", "title": "Reading"},
+    {"id": "g1.writing", "stage": "primary.grade1", "title": "Writing"},
+    {"id": "g1.speaking-listening", "stage": "primary.grade1", "title": "Speaking and listening"}
+  ],
+  "strands": [
+    {"id": "pre.language.listening-speaking", "domain": "pre.language", "title": "Listening and speaking"},
+    {"id": "pre.language.phonological", "domain": "pre.language", "title": "Sound awareness"},
+    {"id": "pre.language.print", "domain": "pre.language", "title": "Getting familiar with reading and writing"},
+    {"id": "pre.physical.fine-motor", "domain": "pre.physical", "title": "Fine motor control for early writing"},
+    {"id": "g1.language.sounds-letters", "domain": "g1.language", "title": "Letters, sounds, syllables and tones"},
+    {"id": "g1.language.orthography", "domain": "g1.language", "title": "Spelling conventions"},
+    {"id": "g1.language.vocabulary", "domain": "g1.language", "title": "Vocabulary"},
+    {"id": "g1.reading.decoding", "domain": "g1.reading", "title": "Reading syllables, words and sentences"},
+    {"id": "g1.reading.comprehension", "domain": "g1.reading", "title": "Understanding what is read"},
+    {"id": "g1.writing.handwriting", "domain": "g1.writing", "title": "Handwriting"},
+    {"id": "g1.writing.spelling", "domain": "g1.writing", "title": "Writing words and sentences"},
+    {"id": "g1.speaking-listening.speaking", "domain": "g1.speaking-listening", "title": "Speaking"},
+    {"id": "g1.speaking-listening.listening", "domain": "g1.speaking-listening", "title": "Listening"}
+  ],
+  "outcomes": [
+    {
+      "id": "pre.lang.listen-simple-prompts", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.listening-speaking",
+      "title": "Listens to and answers simple spoken prompts",
+      "description": "The child listens to a short question or instruction (given by an adult or the app) and responds by tapping, pointing or saying a word.",
+      "competencies": ["communication"], "knowledgeUnits": ["instructions:short"],
+      "assessmentCriteria": ["Responds to a one-step prompt with a matching action or word."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development: listening and speaking (section not located)"}]
+    },
+    {
+      "id": "pre.lang.name-familiar-things", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.listening-speaking",
+      "title": "Names familiar things in pictures",
+      "description": "The child says or recognises the names of familiar animals, plants, household things and weather shown in pictures.",
+      "competencies": ["communication"], "knowledgeUnits": ["vocabulary:animals,plants,home,weather"],
+      "assessmentCriteria": ["Picks the picture that matches a spoken word.", "Says the name of a pictured object."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development: vocabulary (section not located)"}]
+    },
+    {
+      "id": "pre.lang.initial-sound", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.phonological",
+      "title": "Notices words that begin with the same sound",
+      "description": "The child hears that some words start with the same sound (for example cá, cò, cua).",
+      "competencies": ["communication", "learning"], "prerequisites": ["pre.lang.name-familiar-things"], "knowledgeUnits": ["initial-sounds:c,b"],
+      "assessmentCriteria": ["Chooses the word that starts like a given word, among three."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development: getting familiar with reading and writing (section not located)"}],
+      "notes": "Sound awareness before letters is standard early-literacy practice; whether the Vietnamese preschool programme names it this way is to be checked."
+    },
+    {
+      "id": "pre.lang.syllable-awareness", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.phonological",
+      "title": "Hears a word as a sequence of syllables",
+      "description": "The child hears that a two-syllable word such as con cá is made of two parts, and can say or tap them one at a time.",
+      "competencies": ["learning"], "prerequisites": ["pre.lang.name-familiar-things"], "knowledgeUnits": ["syllables:two-syllable-words"],
+      "assessmentCriteria": ["Taps or says the parts of a two-syllable word in order."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development (section not located)"}]
+    },
+    {
+      "id": "pre.lang.tone-difference", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.phonological",
+      "title": "Notices that tone changes a syllable",
+      "description": "The child notices that ba, bà and bá sound different, without having to name the tone marks.",
+      "competencies": ["learning"], "prerequisites": ["pre.lang.syllable-awareness"], "knowledgeUnits": ["tones:ngang,huyen,sac"],
+      "assessmentCriteria": ["Picks the syllable that matches a spoken one among syllables that differ only in tone."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development (section not located)"}],
+      "notes": "Depends on clear recorded audio; computer-voice tones are not reliable enough for this outcome."
+    },
+    {
+      "id": "pre.lang.print-carries-meaning", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.print",
+      "title": "Understands that written words carry meaning",
+      "description": "The child understands that the marks under a picture say something, and that the same marks always say the same word.",
+      "competencies": ["learning"], "knowledgeUnits": ["print-awareness"],
+      "assessmentCriteria": ["Matches a printed word with the picture it names, with adult or audio support."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development: getting familiar with reading and writing (section not located)"}]
+    },
+    {
+      "id": "pre.lang.letter-recognition", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.print",
+      "title": "Recognises a few letters in familiar words",
+      "description": "The child recognises some letters (for example c, a, o) when shown inside familiar words. No mastery of the whole alphabet is expected.",
+      "competencies": ["learning"], "prerequisites": ["pre.lang.print-carries-meaning"], "knowledgeUnits": ["letters:c,a,o,qu"],
+      "assessmentCriteria": ["Points to a named letter among three."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development: getting familiar with reading and writing (section not located)"}]
+    },
+    {
+      "id": "pre.lang.word-picture-match", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.print",
+      "title": "Matches a picture with its printed word",
+      "description": "The child matches a familiar picture with its printed word when the choices are few and differ clearly.",
+      "competencies": ["learning"], "prerequisites": ["pre.lang.letter-recognition"], "knowledgeUnits": ["words:familiar-nouns"],
+      "assessmentCriteria": ["Chooses the right word for a picture among three."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development (section not located)"}]
+    },
+    {
+      "id": "pre.lang.repeat-short-sentence", "stage": "preschool", "domain": "pre.language", "strand": "pre.language.listening-speaking",
+      "title": "Repeats a short sentence read aloud",
+      "description": "The child listens to a very short sentence and says it back, following the printed words with an adult.",
+      "competencies": ["communication"], "prerequisites": ["pre.lang.listen-simple-prompts"], "knowledgeUnits": ["sentences:one-line"],
+      "assessmentCriteria": ["Says the sentence after hearing it. (Judged by the adult; the app does not score speech.)"],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Language development: listening and speaking (section not located)"}]
+    },
+    {
+      "id": "pre.motor.trace-lines-curves", "stage": "preschool", "domain": "pre.physical", "strand": "pre.physical.fine-motor",
+      "title": "Traces simple lines and curves",
+      "description": "The child follows a drawn line or curve with a finger or pen.",
+      "competencies": ["self-care"], "knowledgeUnits": ["strokes:curve,line"],
+      "assessmentCriteria": ["Traces a curved guide so that most of it is covered and the line stays near the guide."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Physical development: fine motor (section not located)"}]
+    },
+    {
+      "id": "pre.motor.trace-letters", "stage": "preschool", "domain": "pre.physical", "strand": "pre.physical.fine-motor",
+      "title": "Traces a few letters with a guide",
+      "description": "The child traces the shape of a few letters over a faint guide. Correct stroke order is not required at this stage.",
+      "competencies": ["self-care"], "prerequisites": ["pre.motor.trace-lines-curves", "pre.lang.letter-recognition"], "knowledgeUnits": ["letters:c,o"],
+      "assessmentCriteria": ["Traces c and o so that the guide is mostly covered."],
+      "sourceRefs": [{"source": "src.moet.ctgdmn-2021", "section": "Physical development; language development: getting familiar with writing (section not located)"}]
+    },
+
+    {
+      "id": "g1.lang.letters-and-sounds", "stage": "primary.grade1", "domain": "g1.language", "strand": "g1.language.sounds-letters",
+      "title": "Knows the letters and the sounds they stand for",
+      "description": "The learner names letters and says the sound they stand for in the words of the lesson.",
+      "competencies": ["language"], "knowledgeUnits": ["letters:c,a,o,qu,h,b"],
+      "assessmentCriteria": ["Names a letter and says a word that begins with it."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, knowledge of Vietnamese (section not located)"}]
+    },
+    {
+      "id": "g1.lang.syllable-structure", "stage": "primary.grade1", "domain": "g1.language", "strand": "g1.language.sounds-letters",
+      "title": "Builds and splits syllables",
+      "description": "The learner puts an initial consonant and a rhyme (vần) together to make a syllable, and splits a syllable into those parts.",
+      "competencies": ["language"], "prerequisites": ["g1.lang.letters-and-sounds"], "knowledgeUnits": ["syllable:onset+rhyme"],
+      "assessmentCriteria": ["Builds the syllable from its parts.", "Names the initial consonant of a syllable."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, knowledge of Vietnamese (section not located)"}],
+      "notes": "Splitting into onset and rhyme is the approach used in this app. Textbook series differ in the order and the units they teach; an educator must confirm."
+    },
+    {
+      "id": "g1.lang.tones", "stage": "primary.grade1", "domain": "g1.language", "strand": "g1.language.sounds-letters",
+      "title": "Recognises the six tones and their marks",
+      "description": "The learner tells the six tones apart and finds the tone mark in a written syllable.",
+      "competencies": ["language"], "prerequisites": ["g1.lang.letters-and-sounds"], "knowledgeUnits": ["tones:all"],
+      "assessmentCriteria": ["Chooses the syllable with a named tone.", "Matches a syllable to the name of its tone."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, knowledge of Vietnamese (section not located)"}]
+    },
+    {
+      "id": "g1.lang.spelling-conventions", "stage": "primary.grade1", "domain": "g1.language", "strand": "g1.language.orthography",
+      "title": "Uses basic spelling conventions",
+      "description": "The learner uses the conventions that decide how a sound is written, for example c, k and qu for the same initial sound, g and gh, ng and ngh.",
+      "competencies": ["language"], "prerequisites": ["g1.lang.syllable-structure"], "knowledgeUnits": ["spelling:c-k-q,g-gh,ng-ngh"],
+      "assessmentCriteria": ["Chooses the right spelling of the initial consonant before a given vowel."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, knowledge of Vietnamese (section not located)"}]
+    },
+    {
+      "id": "g1.lang.topic-vocabulary", "stage": "primary.grade1", "domain": "g1.language", "strand": "g1.language.vocabulary",
+      "title": "Learns words about familiar topics",
+      "description": "The learner learns and recognises words about animals, plants, family, home and weather.",
+      "competencies": ["language"], "knowledgeUnits": ["vocabulary:animals,plants,home,weather"],
+      "assessmentCriteria": ["Matches a word with its picture."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, knowledge of Vietnamese (section not located)"}]
+    },
+    {
+      "id": "g1.read.decode-syllables", "stage": "primary.grade1", "domain": "g1.reading", "strand": "g1.reading.decoding",
+      "title": "Reads syllables and short words by sounding them out",
+      "description": "The learner reads written syllables and short words, using letter and rhyme knowledge.",
+      "competencies": ["language"], "prerequisites": ["g1.lang.syllable-structure"], "knowledgeUnits": ["decoding:syllables"],
+      "assessmentCriteria": ["Reads a written syllable aloud correctly (judged by an adult)."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, reading (section not located)"}]
+    },
+    {
+      "id": "g1.read.sentences", "stage": "primary.grade1", "domain": "g1.reading", "strand": "g1.reading.decoding",
+      "title": "Reads short sentences aloud",
+      "description": "The learner reads short sentences made of familiar words, with the right words in the right order.",
+      "competencies": ["language"], "prerequisites": ["g1.read.decode-syllables"], "knowledgeUnits": ["sentences:short"],
+      "assessmentCriteria": ["Reads a two or three word sentence without help."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, reading (section not located)"}],
+      "notes": "Reading speed targets exist in the programme and are deliberately not encoded until read from the primary text."
+    },
+    {
+      "id": "g1.read.fluency", "stage": "primary.grade1", "domain": "g1.reading", "strand": "g1.reading.decoding",
+      "title": "Reads familiar short texts smoothly",
+      "description": "The learner reads a familiar short passage with few stops.",
+      "competencies": ["language"], "prerequisites": ["g1.read.sentences"], "knowledgeUnits": ["passages:short"],
+      "assessmentCriteria": ["Reads a short passage with a steady pace (judged by an adult)."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, reading (section not located)"}]
+    },
+    {
+      "id": "g1.read.literal-comprehension", "stage": "primary.grade1", "domain": "g1.reading", "strand": "g1.reading.comprehension",
+      "title": "Answers simple questions about a short text",
+      "description": "The learner answers who, what and where questions about a very short text.",
+      "competencies": ["language"], "prerequisites": ["g1.read.sentences"], "knowledgeUnits": ["comprehension:literal"],
+      "assessmentCriteria": ["Answers a question whose answer is stated in the text."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, reading (section not located)"}]
+    },
+    {
+      "id": "g1.write.letters-syllables", "stage": "primary.grade1", "domain": "g1.writing", "strand": "g1.writing.handwriting",
+      "title": "Writes letters and syllables legibly",
+      "description": "The learner writes letters and syllables so that they can be recognised.",
+      "competencies": ["language"], "prerequisites": ["g1.lang.letters-and-sounds"], "knowledgeUnits": ["handwriting:letters,syllables"],
+      "assessmentCriteria": ["Traces or writes a letter so that it is recognisable (judged by an adult)."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, writing (section not located)"}],
+      "notes": "Stroke order and letter forms are textbook- and school-specific; the app cannot check them."
+    },
+    {
+      "id": "g1.write.copy-words", "stage": "primary.grade1", "domain": "g1.writing", "strand": "g1.writing.spelling",
+      "title": "Copies and types words and short sentences correctly",
+      "description": "The learner copies a word or short sentence with the right letters and tone marks.",
+      "competencies": ["language"], "prerequisites": ["g1.write.letters-syllables", "g1.lang.tones"], "knowledgeUnits": ["copying:words"],
+      "assessmentCriteria": ["Produces the word with every letter and tone mark right."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, writing (section not located)"}]
+    },
+    {
+      "id": "g1.write.dictation", "stage": "primary.grade1", "domain": "g1.writing", "strand": "g1.writing.spelling",
+      "title": "Writes familiar words from dictation",
+      "description": "The learner writes a familiar word after hearing it. The length of dictation expected at Grade 1 has not been verified and is not encoded.",
+      "competencies": ["language"], "prerequisites": ["g1.write.copy-words"], "knowledgeUnits": ["dictation:words"],
+      "assessmentCriteria": ["Writes a heard word with the right letters and tone mark."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, writing (section not located)"}],
+      "notes": "Needs recorded audio of the words."
+    },
+    {
+      "id": "g1.speak.say-sentence", "stage": "primary.grade1", "domain": "g1.speaking-listening", "strand": "g1.speaking-listening.speaking",
+      "title": "Says a short sentence about a picture or a topic",
+      "description": "The learner says a complete short sentence about a picture.",
+      "competencies": ["communication"], "knowledgeUnits": ["speaking:sentences"],
+      "assessmentCriteria": ["Says a complete sentence (judged by an adult)."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, speaking and listening (section not located)"}]
+    },
+    {
+      "id": "g1.listen.respond", "stage": "primary.grade1", "domain": "g1.speaking-listening", "strand": "g1.speaking-listening.listening",
+      "title": "Listens to a short text and answers",
+      "description": "The learner listens to a short spoken text and answers simple questions.",
+      "competencies": ["communication"], "knowledgeUnits": ["listening:short-text"],
+      "assessmentCriteria": ["Answers a question about a short spoken text."],
+      "sourceRefs": [{"source": "src.moet.32-2018.ngu-van", "section": "Grade 1 requirements, speaking and listening (section not located)"}]
+    }
+  ]
+}

@@ -10,11 +10,13 @@
   ],
   "modes": {
     "preschool": {
+      "outcomes": ["pre.lang.name-familiar-things", "pre.lang.word-picture-match", "pre.motor.trace-letters", "pre.lang.print-carries-meaning", "pre.lang.repeat-short-sentence"],
       "learn": ["letter.o", "word.hoa", "word.qua", "word.nha", "word.com"],
       "exercises": ["ex.l2.choice-flower", "ex.l2.choice-fruit", "ex.l2.trace-o"],
       "readings": ["read.l2.short"]
     },
     "grade1": {
+      "outcomes": ["g1.lang.topic-vocabulary", "g1.lang.syllable-structure", "g1.lang.letters-and-sounds", "g1.lang.spelling-conventions", "g1.read.sentences", "g1.write.copy-words", "g1.write.letters-syllables"],
       "learn": ["letter.qu", "word.hoa", "word.hoa-hong", "word.qua", "word.nha", "word.com", "word.thuyen", "word.khuya"],
       "exercises": ["ex.l2.match-words", "ex.l2.missing-hoa", "ex.l2.missing-qua", "ex.l2.order", "ex.l2.type-qua", "ex.l2.write-hoa"],
       "readings": ["read.l2"]
