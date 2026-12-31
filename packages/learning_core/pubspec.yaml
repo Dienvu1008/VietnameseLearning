@@ -1,4 +1,4 @@
-﻿name: learning_core
+name: learning_core
 description: Pure Dart learning domain - content packs, timelines, exercises, progress, mastery and reading assessment.
 version: 0.1.0
 publish_to: none
