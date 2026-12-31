@@ -72,7 +72,7 @@ class _LearnItemViewState extends State<LearnItemView> {
               IllustrationView(
                 illustration: item.illustration,
                 size: 96,
-                semanticLabel: item.meaning,
+                semanticLabel: S.pictureOf(item.text),
               ),
             const SizedBox(height: 8),
             if (timeline != null && word != null)
@@ -93,15 +93,17 @@ class _LearnItemViewState extends State<LearnItemView> {
                 ),
               ),
             const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
               children: [
                 SpeakerButton(
                   key: const ValueKey('listen'),
                   onPressed: _listen,
                   label: S.listen,
                 ),
-                const SizedBox(width: 12),
                 Text(S.listen, style: Theme.of(context).textTheme.titleLarge),
               ],
             ),

@@ -21,7 +21,7 @@ class HandwritingExercise extends StatefulWidget {
 
 class _HandwritingExerciseState extends State<HandwritingExercise> {
   late final InkSurface _surface = widget.controller.services
-      .inkSurfaceFactory();
+      .createInkSurface();
   int _seenWrong = 0;
 
   @override

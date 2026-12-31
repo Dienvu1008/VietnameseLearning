@@ -368,6 +368,20 @@ class _DashboardState extends State<_Dashboard> {
                   ),
                 ),
             const Divider(height: 32),
+            Text(S.writingTitle, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            SegmentedButton<String>(
+              key: const ValueKey('ink-engine'),
+              segments: const [
+                ButtonSegment(value: 'basic', label: Text(S.writingBasic)),
+                ButtonSegment(value: 'sketch', label: Text(S.writingSketch)),
+              ],
+              selected: {context.appState.inkEngine},
+              onSelectionChanged: (s) => context.appState.setInkEngine(s.first),
+            ),
+            const SizedBox(height: 4),
+            const Text(S.writingNote),
+            const Divider(height: 32),
             Text(S.privacyTitle, style: theme.textTheme.titleLarge),
             const Text(S.privacyBody),
             const SizedBox(height: 12),
@@ -375,7 +389,21 @@ class _DashboardState extends State<_Dashboard> {
             Text('${pack.manifest.title} ${pack.version}'),
             if (!pack.manifest.curriculum.official) const Text(S.contentDemo),
             const Text(S.assessmentNote),
-            const SizedBox(height: 24),
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const ValueKey('open-licenses'),
+                onPressed: () => showLicensePage(
+                  context: context,
+                  applicationName: S.appTitle,
+                  applicationVersion: '0.1.0',
+                ),
+                icon: const Icon(Icons.description_outlined),
+                label: const Text(S.licenses),
+              ),
+            ),
+            const SizedBox(height: 12),
             Center(
               child: OutlinedButton.icon(
                 key: const ValueKey('delete-all'),

@@ -43,6 +43,16 @@ class _ExerciseViewState extends State<ExerciseView> {
     _controllerOrNull ??= _create();
   }
 
+  @override
+  void didUpdateWidget(ExerciseView old) {
+    super.didUpdateWidget(old);
+    // A different exercise in the same slot starts from a clean controller.
+    if (old.def.id != widget.def.id) {
+      _controllerOrNull?.dispose();
+      _controllerOrNull = _create();
+    }
+  }
+
   ExerciseController _create() {
     final state = context.appState;
     return ExerciseController(

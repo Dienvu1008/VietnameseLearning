@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:learning_core/learning_core.dart';
 
+import 'ink_frame.dart';
 import 'ink_surface.dart';
 
 /// Built-in freehand canvas for touch, mouse and stylus. Light-weight and fully
@@ -79,11 +80,11 @@ class BasicInkSurface implements InkSurface {
     String? ghostText,
     String? semanticLabel,
   }) {
-    return _InkCanvas(
-      controller: _controller,
+    return InkFrame(
       guide: guide,
       ghostText: ghostText,
       semanticLabel: semanticLabel,
+      child: _InkPointerLayer(controller: _controller),
     );
   }
 
@@ -91,18 +92,10 @@ class BasicInkSurface implements InkSurface {
   void dispose() => _controller.dispose();
 }
 
-class _InkCanvas extends StatelessWidget {
-  const _InkCanvas({
-    required this.controller,
-    required this.guide,
-    this.ghostText,
-    this.semanticLabel,
-  });
+class _InkPointerLayer extends StatelessWidget {
+  const _InkPointerLayer({required this.controller});
 
   final BasicInkController controller;
-  final List<List<(double, double)>> guide;
-  final String? ghostText;
-  final String? semanticLabel;
 
   Offset _norm(Offset p, Size size) => Offset(
     (p.dx / size.width).clamp(0.0, 1.0),
@@ -111,112 +104,42 @@ class _InkCanvas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      label: semanticLabel,
-      child: AspectRatio(
-        aspectRatio: 1.4,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final size = Size(constraints.maxWidth, constraints.maxHeight);
-            return Listener(
-              behavior: HitTestBehavior.opaque,
-              onPointerDown: (e) {
-                // Mouse: primary button only. Touch and stylus always draw.
-                if (e.kind == PointerDeviceKind.mouse &&
-                    (e.buttons & kPrimaryMouseButton) == 0)
-                  return;
-                controller.begin(e.pointer, _norm(e.localPosition, size));
-              },
-              onPointerMove: (e) =>
-                  controller.extend(e.pointer, _norm(e.localPosition, size)),
-              onPointerUp: (e) => controller.end(e.pointer),
-              onPointerCancel: (e) => controller.end(e.pointer),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: scheme.outline, width: 3),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(21),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      if (ghostText != null)
-                        Center(
-                          child: Text(
-                            ghostText!,
-                            style: TextStyle(
-                              fontSize: size.height * 0.6,
-                              color: scheme.outlineVariant.withValues(
-                                alpha: 0.6,
-                              ),
-                            ),
-                          ),
-                        ),
-                      CustomPaint(
-                        painter: _GuidePainter(guide, scheme.outlineVariant),
-                      ),
-                      ListenableBuilder(
-                        listenable: controller,
-                        builder: (context, _) => CustomPaint(
-                          key: const ValueKey('ink-paint'),
-                          painter: _InkPainter(
-                            controller.liveStrokes,
-                            scheme.primary,
-                            controller.liveStrokes.length,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            );
+    final color = Theme.of(context).colorScheme.primary;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = Size(constraints.maxWidth, constraints.maxHeight);
+        return Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: (e) {
+            // Mouse: primary button only. Touch and stylus always draw.
+            if (e.kind == PointerDeviceKind.mouse &&
+                (e.buttons & kPrimaryMouseButton) == 0)
+              return;
+            controller.begin(e.pointer, _norm(e.localPosition, size));
           },
-        ),
-      ),
+          onPointerMove: (e) =>
+              controller.extend(e.pointer, _norm(e.localPosition, size)),
+          onPointerUp: (e) => controller.end(e.pointer),
+          onPointerCancel: (e) => controller.end(e.pointer),
+          child: ListenableBuilder(
+            listenable: controller,
+            builder: (context, _) => CustomPaint(
+              key: const ValueKey('ink-paint'),
+              size: size,
+              painter: _InkPainter(controller.liveStrokes, color),
+            ),
+          ),
+        );
+      },
     );
   }
 }
 
-class _GuidePainter extends CustomPainter {
-  _GuidePainter(this.guide, this.color);
-
-  final List<List<(double, double)>> guide;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.shortestSide * 0.05
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    for (final stroke in guide) {
-      if (stroke.isEmpty) continue;
-      final path = Path()
-        ..moveTo(stroke.first.$1 * size.width, stroke.first.$2 * size.height);
-      for (final p in stroke.skip(1)) {
-        path.lineTo(p.$1 * size.width, p.$2 * size.height);
-      }
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_GuidePainter old) =>
-      old.guide != guide || old.color != color;
-}
-
 class _InkPainter extends CustomPainter {
-  _InkPainter(this.strokes, this.color, this.revision);
+  _InkPainter(this.strokes, this.color);
 
   final List<List<InkPoint>> strokes;
   final Color color;
-  final int revision;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -232,9 +155,10 @@ class _InkPainter extends CustomPainter {
         canvas.drawCircle(
           Offset(s.first.x * size.width, s.first.y * size.height),
           paint.strokeWidth / 2,
-          paint..style = PaintingStyle.fill,
+          Paint()
+            ..color = color
+            ..style = PaintingStyle.fill,
         );
-        paint.style = PaintingStyle.stroke;
         continue;
       }
       final path = Path()

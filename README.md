@@ -2,7 +2,7 @@
 
 An offline-first Flutter app that helps children learn Vietnamese literacy: letters and sounds, syllables and tones, spelling, reading and writing. It targets children preparing for Grade 1 (**Pre-school mode**) and children in Grade 1 (**Grade 1 mode**), on **Android** and **Windows**.
 
-> Status: MVP under construction. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what is implemented and what has been verified, and [RISK_REGISTER.md](RISK_REGISTER.md) for open risks.
+> Status: MVP 0.1.0, ready for owner review. Windows is built and tested; Android builds but has never been run on a device. See [PROJECT_STATUS.md](PROJECT_STATUS.md), [RELEASE_READINESS.md](RELEASE_READINESS.md) and [RISK_REGISTER.md](RISK_REGISTER.md).
 
 ## What it does
 
@@ -37,7 +37,7 @@ flutter pub get
 flutter run -d windows        # or an Android device/emulator
 ```
 
-Run the checks (same as CI):
+Full instructions: [docs/BUILD_AND_INSTALL.md](docs/BUILD_AND_INSTALL.md). Run the checks (same as CI):
 
 ```powershell
 powershell -File tools/check_all.ps1

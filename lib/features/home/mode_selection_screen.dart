@@ -114,6 +114,7 @@ class _ModeCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: '$title. $subtitle',
+      onTap: onTap,
       excludeSemantics: true,
       child: Material(
         color: color,

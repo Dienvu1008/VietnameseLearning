@@ -2,6 +2,7 @@ import 'package:learning_core/learning_core.dart';
 
 import '../handwriting/basic_ink_surface.dart';
 import '../handwriting/ink_surface.dart';
+import '../handwriting/sketch_ink_surface.dart';
 import 'audio_service.dart';
 import 'recording_files.dart';
 
@@ -20,10 +21,12 @@ class AppServices {
     required this.recorder,
     required this.speech,
     required this.recordingFiles,
-    InkSurfaceFactory? inkSurfaceFactory,
+    Map<String, InkSurfaceFactory>? inkFactories,
     Clock? clock,
   }) : clock = clock ?? DateTime.now,
-       inkSurfaceFactory = inkSurfaceFactory ?? BasicInkSurface.new;
+       inkFactories =
+           inkFactories ??
+           {'basic': BasicInkSurface.new, 'sketch': SketchInkSurface.new};
 
   final ContentPack pack;
   final LearnerRepository learners;
@@ -39,8 +42,14 @@ class AppServices {
   /// Recordings are stored in the private app documents folder.
   final RecordingFiles recordingFiles;
 
-  /// Creates the writing area used by handwriting exercises.
-  final InkSurfaceFactory inkSurfaceFactory;
+  /// Writing areas by id. asic is the default; sketch is the optional Sketch adapter.
+  final Map<String, InkSurfaceFactory> inkFactories;
+
+  /// The writing area used by handwriting exercises (chosen in the parent area).
+  String inkEngine = 'basic';
+
+  InkSurface createInkSurface() =>
+      (inkFactories[inkEngine] ?? inkFactories['basic']!)();
   final Clock clock;
 
   final ExerciseEvaluator evaluator = const ExerciseEvaluator();

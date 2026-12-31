@@ -19,6 +19,7 @@ class IllustrationView extends StatelessWidget {
     final emoji = illustration?.emoji;
     if (emoji == null) return SizedBox(width: size, height: size);
     return Semantics(
+      container: true,
       label: semanticLabel,
       image: true,
       excludeSemantics: semanticLabel != null,

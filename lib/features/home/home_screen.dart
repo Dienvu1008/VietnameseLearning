@@ -18,6 +18,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   List<LessonProgress> _progress = const [];
+  List<ReviewItem> _review = const [];
   bool _loading = true;
   LearningMode? _loadedFor;
 
@@ -33,12 +34,18 @@ class _HomeScreenState extends State<HomeScreen> {
     // After "delete all data" the root shows mode selection; nothing to load.
     if (learner == null) return;
     _loadedFor = state.mode;
-    final list = await state.services.progressService.lessonProgressList(
-      learner.id,
+    final ps = state.services.progressService;
+    final list = await ps.lessonProgressList(learner.id);
+    final states = await ps.skillStates(learner.id);
+    final plan = planReview(
+      state.services.pack,
+      state.mode!,
+      ps.recommendations(states),
     );
     if (mounted) {
       setState(() {
         _progress = list;
+        _review = plan;
         _loading = false;
       });
     }
@@ -47,6 +54,17 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _open(LessonDef lesson) async {
     await Navigator.of(context).push(
       MaterialPageRoute<bool>(builder: (_) => LessonScreen(lesson: lesson)),
+    );
+    await _load();
+  }
+
+  Future<void> _startReview() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<bool>(
+        builder: (_) => LessonScreen.review(
+          steps: [for (final r in _review) ExerciseStep(r.exercise)],
+        ),
+      ),
     );
     await _load();
   }
@@ -132,6 +150,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         style: theme.textTheme.headlineSmall,
                       ),
                     ),
+                    if (_review.isNotEmpty)
+                      _ReviewBanner(
+                        skills: [
+                          for (final r in _review)
+                            pack.items[r.skillId]?.text ?? r.skillId,
+                        ],
+                        onStart: _startReview,
+                      ),
                     LayoutBuilder(
                       builder: (context, c) {
                         final columns =
@@ -210,6 +236,7 @@ class _LessonCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: '${S.lessonLabel} ${lesson.order}: ${lesson.title}. $label',
+      onTap: onTap,
       excludeSemantics: true,
       child: Card(
         key: ValueKey('lesson-card-${lesson.id}'),
@@ -246,10 +273,11 @@ class _LessonCard extends StatelessWidget {
                       ),
                       Text(lesson.topicTitle, style: theme.textTheme.bodyLarge),
                       const SizedBox(height: 6),
-                      Row(
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 6,
                         children: [
                           Icon(icon, color: color, size: 22),
-                          const SizedBox(width: 6),
                           Text(
                             label,
                             style: TextStyle(
@@ -258,7 +286,7 @@ class _LessonCard extends StatelessWidget {
                             ),
                           ),
                           if ((progress?.completions ?? 0) > 1)
-                            Text('  ×${progress!.completions}'),
+                            Text('×${progress!.completions}'),
                         ],
                       ),
                     ],
@@ -267,6 +295,54 @@ class _LessonCard extends StatelessWidget {
                 if (isNext) const Icon(Icons.arrow_forward_rounded, size: 32),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReviewBanner extends StatelessWidget {
+  const _ReviewBanner({required this.skills, required this.onStart});
+
+  final List<String> skills;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Card(
+        key: const ValueKey('review-banner'),
+        color: theme.colorScheme.tertiaryContainer,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              const Text('🔁', style: TextStyle(fontSize: 40)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      S.reviewBannerTitle,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                    Text(
+                      skills.join('  ·  '),
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ],
+                ),
+              ),
+              FilledButton(
+                key: const ValueKey('start-review'),
+                onPressed: onStart,
+                child: const Text(S.reviewStart),
+              ),
+            ],
           ),
         ),
       ),

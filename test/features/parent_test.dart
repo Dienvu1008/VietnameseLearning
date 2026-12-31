@@ -169,6 +169,8 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.ensureVisible(byKey('delete-all'));
+      await tester.pumpAndSettle();
       await tester.tap(byKey('delete-all'));
       await tester.pumpAndSettle();
       expect(find.text(S.deleteAllWarning), findsOneWidget);

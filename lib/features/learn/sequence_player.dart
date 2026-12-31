@@ -354,22 +354,35 @@ class _StepDots extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Wrap(
-      spacing: 4,
+      alignment: WrapAlignment.center,
       children: [
         for (var i = 0; i < count; i++)
-          InkResponse(
-            key: ValueKey('dot-$i'),
-            radius: 20,
+          Semantics(
+            button: true,
+            selected: i == current,
+            label: S.stepOf(i + 1, count),
             onTap: () => onTap(i),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                width: i == current ? 22 : 14,
-                height: 14,
-                decoration: BoxDecoration(
-                  color: i <= current ? scheme.tertiary : scheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(8),
+            excludeSemantics: true,
+            child: InkResponse(
+              key: ValueKey('dot-$i'),
+              radius: 24,
+              onTap: () => onTap(i),
+              // 48 x 48 touch target around a small visual dot.
+              child: SizedBox(
+                width: 48,
+                height: 48,
+                child: Center(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    width: i == current ? 22 : 14,
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: i <= current
+                          ? scheme.tertiary
+                          : scheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
                 ),
               ),
             ),

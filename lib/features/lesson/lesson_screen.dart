@@ -54,9 +54,16 @@ List<LessonStep> buildLessonSteps(
 }
 
 class LessonScreen extends StatefulWidget {
-  const LessonScreen({super.key, required this.lesson});
+  const LessonScreen({super.key, required this.lesson}) : reviewSteps = null;
 
-  final LessonDef lesson;
+  /// A short practice session built from recommendations. It records attempts
+  /// but is not a lesson: no lesson progress, no completion count.
+  const LessonScreen.review({super.key, required List<LessonStep> steps})
+    : lesson = null,
+      reviewSteps = steps;
+
+  final LessonDef? lesson;
+  final List<LessonStep>? reviewSteps;
 
   @override
   State<LessonScreen> createState() => _LessonScreenState();
@@ -68,33 +75,41 @@ class _LessonScreenState extends State<LessonScreen> {
   bool _finished = false;
   bool _initialised = false;
 
+  String? get _lessonId => widget.lesson?.id;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_initialised) return;
     _initialised = true;
     final state = context.appState;
-    _steps = buildLessonSteps(
-      state.services.pack,
-      widget.lesson,
-      state.mode!,
-      state.config,
-    );
-    state.services.progressService.startLesson(
-      state.learner!.id,
-      widget.lesson.id,
-      state.mode!,
-    );
+    final lesson = widget.lesson;
+    if (lesson != null) {
+      _steps = buildLessonSteps(
+        state.services.pack,
+        lesson,
+        state.mode!,
+        state.config,
+      );
+      state.services.progressService.startLesson(
+        state.learner!.id,
+        lesson.id,
+        state.mode!,
+      );
+    } else {
+      _steps = widget.reviewSteps!;
+    }
     _onEnter();
   }
 
   void _onEnter() {
     final step = _steps.isEmpty ? null : _steps[_index];
-    if (step is LearnStep) {
+    final lessonId = _lessonId;
+    if (step is LearnStep && lessonId != null) {
       final state = context.appState;
       state.services.progressService.markItemViewed(
         state.learner!.id,
-        widget.lesson.id,
+        lessonId,
         state.mode!,
         step.item.id,
       );
@@ -105,17 +120,20 @@ class _LessonScreenState extends State<LessonScreen> {
     final state = context.appState;
     final ps = state.services.progressService;
     final step = _steps[_index];
-    if (step is ExerciseStep) {
+    final lessonId = _lessonId;
+    if (step is ExerciseStep && lessonId != null) {
       await ps.markExerciseCompleted(
         state.learner!.id,
-        widget.lesson.id,
+        lessonId,
         state.mode!,
         step.def.id,
       );
     }
     if (!mounted) return;
     if (_index + 1 >= _steps.length) {
-      await ps.completeLesson(state.learner!.id, widget.lesson.id, state.mode!);
+      if (lessonId != null) {
+        await ps.completeLesson(state.learner!.id, lessonId, state.mode!);
+      }
       state.services.audio.playSfx('complete');
       if (mounted) setState(() => _finished = true);
     } else {
@@ -216,13 +234,13 @@ class _LessonScreenState extends State<LessonScreen> {
                       ExerciseStep() => ExerciseView(
                         key: ValueKey(step.key),
                         def: step.def,
-                        lessonId: widget.lesson.id,
+                        lessonId: _lessonId,
                         onDone: _advance,
                       ),
                       ReadingStep() => ReadingView(
                         key: ValueKey(step.key),
                         reading: step.def,
-                        lessonId: widget.lesson.id,
+                        lessonId: _lessonId,
                         onDone: _advance,
                       ),
                     },
@@ -230,8 +248,10 @@ class _LessonScreenState extends State<LessonScreen> {
                   if (step is LearnStep)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 16,
+                        runSpacing: 12,
                         children: [
                           if (_index > 0)
                             OutlinedButton.icon(
@@ -240,7 +260,6 @@ class _LessonScreenState extends State<LessonScreen> {
                               icon: const Icon(Icons.arrow_back_rounded),
                               label: const Text(S.back),
                             ),
-                          if (_index > 0) const SizedBox(width: 16),
                           FilledButton.icon(
                             key: const ValueKey('lesson-next'),
                             onPressed: _advance,
@@ -263,7 +282,7 @@ class _LessonScreenState extends State<LessonScreen> {
 class _Finished extends StatelessWidget {
   const _Finished({required this.lesson});
 
-  final LessonDef lesson;
+  final LessonDef? lesson;
 
   @override
   Widget build(BuildContext context) {
@@ -279,15 +298,16 @@ class _Finished extends StatelessWidget {
                 const Text('🎉', style: TextStyle(fontSize: 96)),
                 const SizedBox(height: 12),
                 Text(
-                  S.lessonDoneTitle,
+                  lesson == null ? S.reviewDoneTitle : S.lessonDoneTitle,
                   key: const ValueKey('lesson-done'),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.headlineMedium,
                 ),
-                Text(
-                  '${S.lessonLabel} ${lesson.order}: ${lesson.title}',
-                  style: theme.textTheme.titleLarge,
-                ),
+                if (lesson != null)
+                  Text(
+                    '${S.lessonLabel} ${lesson!.order}: ${lesson!.title}',
+                    style: theme.textTheme.titleLarge,
+                  ),
                 const SizedBox(height: 8),
                 Text(
                   S.lessonDoneBody,

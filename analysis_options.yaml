@@ -5,9 +5,10 @@ analyzer:
     strict-casts: true
   exclude:
     - "**/*.g.dart"
-    - build/**
-    - android/**
-    - windows/**
+    - "packages/**"
+    - "build/**"
+    - "android/**"
+    - "windows/**"
 
 linter:
   rules:

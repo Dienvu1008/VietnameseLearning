@@ -24,7 +24,7 @@ app (lib/)                       Flutter UI, navigation, platform adapters, Drif
   │
   ├── learning_core (pure Dart)  content, validation, timeline, exercise, progress, reading, ports
   │       └── phonics_engine     Vietnamese Unicode, tones, syllable structure, spans
-  └── handwriting adapters       InkSurface contract; built-in canvas; SketchAdapter
+  └── lib/handwriting            InkSurface contract; built-in canvas; Sketch adapter
 ```
 
 Requested module names map to code as follows. Only the pieces that earn their own package are separate packages.
@@ -105,7 +105,7 @@ Events (`lesson_completed`, `exercise_completed`, `skill_progressed`, `reading_a
 1. A built-in lightweight canvas (always available, used by tests).
 2. `SketchInkSurface`, adapting `sketch_flutter` (`SketchEditorController`, `SketchCanvas`) per Sketch's S5-0 contract: git dependency pinned to a full commit hash, no copied source.
 
-Exercise logic never imports Sketch. Whether the Sketch adapter ships in the MVP is recorded in `PROJECT_STATUS.md` after verification. See ADR-0006.
+Exercise logic never imports Sketch. The adapter ships in the MVP as an opt-in choice in the parent area; it is verified with simulated pointer events only (see ADR-0006 and RELEASE_READINESS.md).
 
 ## 11. UI
 

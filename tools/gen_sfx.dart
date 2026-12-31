@@ -1,4 +1,4 @@
-﻿// Generates the original, license-free UI sound effects of the demo pack.
+// Generates the original, license-free UI sound effects of the demo pack.
 // Usage: dart run tools/gen_sfx.dart content/packs/demo_original/audio
 import 'dart:io';
 import 'dart:math' as math;
@@ -12,7 +12,11 @@ List<double> note(double freq, double seconds, {double gain = 0.35}) {
     final t = i / rate;
     final attack = math.min(1.0, i / (rate * 0.01));
     final decay = math.exp(-3.0 * t / seconds);
-    return gain * attack * decay * (math.sin(2 * math.pi * freq * t) + 0.25 * math.sin(4 * math.pi * freq * t));
+    return gain *
+        attack *
+        decay *
+        (math.sin(2 * math.pi * freq * t) +
+            0.25 * math.sin(4 * math.pi * freq * t));
   });
 }
 
@@ -37,12 +41,18 @@ Uint8List wav(List<double> samples) {
   s(36, 'data');
   data.setUint32(40, samples.length * 2, Endian.little);
   for (var i = 0; i < samples.length; i++) {
-    data.setInt16(44 + i * 2, (samples[i].clamp(-1.0, 1.0) * 32767).round(), Endian.little);
+    data.setInt16(
+      44 + i * 2,
+      (samples[i].clamp(-1.0, 1.0) * 32767).round(),
+      Endian.little,
+    );
   }
   return data.buffer.asUint8List();
 }
 
-List<double> seq(List<(double, double)> notes) => [for (final n in notes) ...note(n.$1, n.$2)];
+List<double> seq(List<(double, double)> notes) => [
+  for (final n in notes) ...note(n.$1, n.$2),
+];
 
 void main(List<String> args) {
   final dir = args.isEmpty ? '.' : args.first;
@@ -51,7 +61,12 @@ void main(List<String> args) {
     'sfx_correct.wav': seq([(523.25, 0.14), (659.25, 0.14), (783.99, 0.3)]),
     // Gentle, not a buzzer: a soft two-note "let's look again".
     'sfx_try_again.wav': seq([(440.0, 0.16), (392.0, 0.3)]),
-    'sfx_complete.wav': seq([(523.25, 0.12), (659.25, 0.12), (783.99, 0.12), (1046.5, 0.4)]),
+    'sfx_complete.wav': seq([
+      (523.25, 0.12),
+      (659.25, 0.12),
+      (783.99, 0.12),
+      (1046.5, 0.4),
+    ]),
     'sfx_tap.wav': note(660, 0.08, gain: 0.25),
   };
   files.forEach((name, samples) {

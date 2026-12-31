@@ -3,6 +3,9 @@
 abstract final class S {
   static const appTitle = 'Học Tiếng Việt';
 
+  static String stepOf(int n, int total) => 'Bước $n trên $total';
+  static String pictureOf(String text) => 'Hình $text';
+
   // Mode selection
   static const chooseTitle = 'Con muốn học gì?';
   static const preschoolTitle = 'Chuẩn bị vào lớp 1';
@@ -43,6 +46,9 @@ abstract final class S {
   static const computerVoice = 'Giọng đọc của máy';
   static const noSoundYet = 'Bài này chưa có giọng đọc thật';
   static const lessonDoneTitle = 'Hoan hô! Con đã học xong bài';
+  static const reviewBannerTitle = 'Ôn lại một chút nhé';
+  static const reviewStart = 'Ôn tập';
+  static const reviewDoneTitle = 'Hoan hô! Con đã ôn xong';
   static const lessonDoneBody = 'Con luyện thêm để nhớ lâu hơn nhé.';
   static const backToLessons = 'Về danh sách bài';
   static const leaveLesson = 'Thoát bài học';
@@ -129,6 +135,12 @@ abstract final class S {
   static const deleteAllWarning =
       'Việc này xóa toàn bộ tiến độ và bản ghi âm của bé trên máy này. Không thể khôi phục.';
   static const cancel = 'Hủy';
+  static const writingTitle = 'Bút viết';
+  static const writingBasic = 'Cơ bản';
+  static const writingSketch = 'Sketch (thử nghiệm)';
+  static const writingNote =
+      'Bút Sketch chưa được thử trên bút cảm ứng hoặc màn hình cảm ứng thật.';
+  static const licenses = 'Giấy phép phần mềm';
   static const privacyTitle = 'Quyền riêng tư';
   static const privacyBody =
       'Mọi dữ liệu học và bản ghi âm chỉ nằm trên máy này. Ứng dụng không cần mạng và không gửi giọng nói đi đâu.';

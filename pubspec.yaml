@@ -22,6 +22,17 @@ dependencies:
   phonics_engine:
     path: packages/phonics_engine
   record: ^7.2.0
+  # Optional handwriting engine (ADR-0006). Pinned to an immutable commit as required by Sketch's S5-0 contract.
+  sketch_engine:
+    git:
+      url: https://github.com/Dienvu1008/Sketch.git
+      path: packages/sketch_engine
+      ref: acf2472aa5c9c2fac473938d11906640878e1ce0
+  sketch_flutter:
+    git:
+      url: https://github.com/Dienvu1008/Sketch.git
+      path: packages/sketch_flutter
+      ref: acf2472aa5c9c2fac473938d11906640878e1ce0
 
 dev_dependencies:
   build_runner: ^2.17.2

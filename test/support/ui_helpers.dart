@@ -76,7 +76,11 @@ Future<void> drawOnInk(
   List<(double, double)> points, {
   PointerDeviceKind kind = PointerDeviceKind.touch,
 }) async {
-  final rect = tester.getRect(find.byKey(const ValueKey('ink-paint')));
+  final basic = find.byKey(const ValueKey('ink-paint'));
+  final canvas = basic.evaluate().isNotEmpty
+      ? basic
+      : find.byKey(const ValueKey('sketch-canvas'));
+  final rect = tester.getRect(canvas);
   Offset at((double, double) p) =>
       Offset(rect.left + p.$1 * rect.width, rect.top + p.$2 * rect.height);
   final gesture = await tester.startGesture(

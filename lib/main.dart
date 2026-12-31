@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
+import 'app/licenses.dart';
 import 'app/bootstrap.dart';
 import 'app/app_state.dart';
 import 'ui/strings.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerExtraLicenses();
   AppState? state;
   Object? error;
   try {
